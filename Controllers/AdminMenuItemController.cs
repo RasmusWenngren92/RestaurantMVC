@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantMVC.Services.IServices;
 using RestaurantMVC.ViewModel.MenuItems;
@@ -14,6 +13,7 @@ namespace RestaurantMVC.Controllers
         {
             _menuItemService = menuItemService;
         }
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var menuItem = await _menuItemService.GetAllMenuItemsAsync();
@@ -27,10 +27,10 @@ namespace RestaurantMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateMenuItemVM model)
         {
-            if(!ModelState.IsValid)
-                return View();
+            if (!ModelState.IsValid)
+                return View(model);
             var success = await _menuItemService.CreateMenuItemAsync(model);
-            if(success)
+            if (success)
             {
                 TempData["SuccessMessage"] = "Menu Item created successfully";
                 return RedirectToAction("Index", "AdminMenuItem");
@@ -38,6 +38,7 @@ namespace RestaurantMVC.Controllers
             ModelState.AddModelError("", "Failed to create menu item");
             return View(model);
         }
+        [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             var menuItem = await _menuItemService.GetMenuItemAsync(id);
@@ -71,7 +72,7 @@ namespace RestaurantMVC.Controllers
             ModelState.AddModelError("", "Failed to update menu item");
             return View(model);
         }
-        [HttpDelete]
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             var success = await _menuItemService.DeleteMenuItemAsync(id);
