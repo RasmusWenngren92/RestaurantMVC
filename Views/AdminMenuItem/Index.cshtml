@@ -1,5 +1,33 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@using RestaurantMVC.ViewModel.Bookings
+@model List<BookingVM>
+
+<h2>Booking Management</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
 }
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Guests</th>
+            <th>Table</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var booking in Model)
+        {
+            <tr>
+                <td>@booking.CustomerName</td>
+                <td>@booking.NumberOfGuests</td>
+                <td>Table @booking.TableNumber</td>
+                <td>@booking.FormattedDateTime</td>
+                <td><span class="badge">@booking.StatusText</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
