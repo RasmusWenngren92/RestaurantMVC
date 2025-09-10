@@ -1,8 +1,26 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using RestaurantMVC.Middleware;
+using RestaurantMVC.Services;
+using RestaurantMVC.Services.IServices;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddHttpClient("")
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<JwtHandler>();
+builder.Services.AddHttpClient("TonksuApi", client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7210/api/");
+}).AddHttpMessageHandler<JwtHandler>();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(o =>
+    {
+        o.LoginPath = "/Auth/Login";
+    });
+builder.Services.AddAuthorization();
+builder.Services.AddScoped<IBookingService, BookingService>();
+
 
 var app = builder.Build();
 
@@ -18,7 +36,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
