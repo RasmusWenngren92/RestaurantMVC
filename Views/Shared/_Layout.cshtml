@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using System.Security.Claims
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -25,8 +26,39 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
                     </ul>
                 </div>
+                @{
+                    var hasJwt = Context.Request.Cookies.ContainsKey("jwtToken");
+                }
+                @if (User?.Identity?.IsAuthenticated == true)
+                {
+                    <span>@(User.FindFirst("unique_name")?.Value ?? "Unknown")</span>
+                    <span class="m-2">@(User.FindFirst("email")?.Value ?? "") | @(User.FindFirst("role")?.Value ?? "")</span>
+                }
+
+                 @if (hasJwt)
+                    {
+                        <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                         <button type="submit" class="btn btn-danger">
+                           <i class="bi bi-box-arrow-right"></i>Logout
+                         </button>
+                        </form>
+                    }
+                    else
+                    {
+
+                        <form asp-controller="Auth" asp-action="Login" class="d-inline">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-box-arrow-right"></i>Login
+                            </button>
+                        </form>
+                        
+                    }
+                
             </div>
         </nav>
     </header>
