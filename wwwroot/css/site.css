@@ -20,3 +20,16 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.carousel-hero-img {
+    height: 35vh; 
+    object-fit: cover;
+    min-height: 250px; 
+    max-height: 500px; 
+}
+
+@media (min-width: 768px) {
+    .carousel-hero-img {
+        height: 50vh; 
+    }
+}
