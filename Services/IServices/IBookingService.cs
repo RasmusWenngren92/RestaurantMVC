@@ -9,5 +9,6 @@ namespace RestaurantMVC.Services.IServices
         Task<bool> CreateBookingAsync(CreateBookingVM model);
         Task<bool> UpdateBookingAsync(EditBookingVM model);
         Task<bool> DeleteBookingAsync(int id);
+        Task<int> FindOrCreateCustomerAsync(CreateBookingVM model);
     }
 }
