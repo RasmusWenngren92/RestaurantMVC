@@ -1,4 +1,4 @@
-﻿ using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantMVC.Services.IServices;
 using RestaurantMVC.ViewModel.Bookings;
@@ -16,7 +16,7 @@ namespace RestaurantMVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-          var bookings = await _bookingService.GetAllBookingsAsync();
+            var bookings = await _bookingService.GetAllBookingsAsync();
             return View(bookings);
 
         }
@@ -31,7 +31,7 @@ namespace RestaurantMVC.Controllers
             if (!ModelState.IsValid)
                 return View(model);
             var success = await _bookingService.CreateBookingAsync(model);
-            if(success)
+            if (success)
             {
                 TempData["SuccessMessage"] = "Booking created successfully";
                 return RedirectToAction("Index", "AdminBooking");
@@ -59,7 +59,7 @@ namespace RestaurantMVC.Controllers
 
             return View(editModel);
         }
-        [HttpPut]
+        [HttpPost]
         public async Task<IActionResult> Edit(int id, EditBookingVM model)
         {
             if (!ModelState.IsValid)
