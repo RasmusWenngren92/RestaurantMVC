@@ -10,16 +10,35 @@ namespace RestaurantMVC.Services
         {
             _client = clientFactory.CreateClient("TonksuApi");
         }
-        public Task<bool> CreateMenuItemAsync(CreateMenuItemVM model)
+        public async Task<bool> CreateMenuItemAsync(CreateMenuItemVM model)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var createData = new
+                {
+                    name = model.Name,
+                    description = model.Description,
+                    price = model.Price,
+                    category = model.Category,
+                    isPopular = model.IsPopular,
+                    imageUrl = model.ImageUrl
+                };
+                var response = await _client.PostAsJsonAsync("MenuItem", createData);
+                return response.IsSuccessStatusCode;
+
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
         }
 
         public async Task<bool> DeleteMenuItemAsync(int id)
         {
             try
             {
-               var response = await _client.DeleteAsync($"MenuItem/{id}");
+                var response = await _client.DeleteAsync($"MenuItem/{id}");
                 return response.IsSuccessStatusCode;
             }
             catch (Exception)
@@ -36,7 +55,7 @@ namespace RestaurantMVC.Services
                 var response = await _client.GetAsync("MenuItem");
                 if (response.IsSuccessStatusCode)
                 {
-                    var menuItems = response.Content.ReadFromJsonAsync<List<MenuItemVM>>().Result;
+                    var menuItems = await response.Content.ReadFromJsonAsync<List<MenuItemVM>>();
                     return menuItems ?? new List<MenuItemVM>();
                 }
                 return new List<MenuItemVM>();
@@ -51,9 +70,9 @@ namespace RestaurantMVC.Services
         {
             try
             {
-                 var response = await _client.GetAsync($"MenuItem/{id}");
+                var response = await _client.GetAsync($"MenuItem/{id}");
                 if (response.IsSuccessStatusCode)
-                    {
+                {
                     var menuItem = await response.Content.ReadFromJsonAsync<MenuItemVM>();
                     return menuItem;
                 }
@@ -65,34 +84,47 @@ namespace RestaurantMVC.Services
             }
         }
 
-        public async Task<List<CategoryMenuItemVM>> GetMenuItemsByCategoryAsync(CategoryMenuItemVM model)
+        public async Task<List<CategorisedMenuItemVM>> GetMenuItemsByCategoryAsync()
         {
             try
             {
-               var response = await _client.GetAsync($"MenuItem/category/{model.CategoryId}");
-                if (response.IsSuccessStatusCode)
-                {
-                    var menuItems = await response.Content.ReadFromJsonAsync<List<CategoryMenuItemVM>>();
-                    return menuItems ?? new List<CategoryMenuItemVM>();
-                }
-                return new List<CategoryMenuItemVM>();
+                var menuItems = await GetAllMenuItemsAsync();
 
+                var categorizedMenu = new CategorisedMenuItemVM
+                {
+                    MenuByCategory = menuItems
+                .GroupBy(item => (item.Category))
+                .ToDictionary(g => g.Key, g => g.ToList())
+                };
+                return new List<CategorisedMenuItemVM> { categorizedMenu };
             }
             catch (Exception)
             {
 
-                throw;
+                return new List<CategorisedMenuItemVM>();
             }
         }
 
         public async Task<bool> UpdateMenuItemAsync(int id, EditMenuItemVM model)
         {
             try
+            {
+                var updateData = new
+                {
+                    name = model.Name,
+                    description = model.Description,
+                    price = model.Price,
+                    category = model.Category,
+                    isPopular = model.IsPopular,
+                    imageUrl = model.ImageUrl
+                };
+                var response = await _client.PutAsJsonAsync($"MenuItem/{id}", updateData);
+                return response.IsSuccessStatusCode;
             }
             catch (Exception)
             {
 
-                throw;
+                return false;
             }
         }
     }
