@@ -23,13 +23,19 @@ namespace RestaurantMVC.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewData["FormTitle"] = "Create Booking";
             return View(new CreateBookingVM());
         }
         [HttpPost]
         public async Task<IActionResult> Create(CreateBookingVM model)
         {
             if (!ModelState.IsValid)
+            {
+                ModelState.AddModelError("", "Invalid data");
+                ViewData["FormTitle"] = "Create Booking";
                 return View(model);
+            }
+                
             var success = await _bookingService.CreateBookingAsync(model);
             if (success)
             {
@@ -37,6 +43,7 @@ namespace RestaurantMVC.Controllers
                 return RedirectToAction("Index", "AdminBooking");
             }
             ModelState.AddModelError("", "Failed to create booking");
+            ViewData["FormTitle"] = "Create Booking";
             return View(model);
 
         }
@@ -63,7 +70,12 @@ namespace RestaurantMVC.Controllers
         public async Task<IActionResult> Edit(int id, EditBookingVM model)
         {
             if (!ModelState.IsValid)
+            {
+                ModelState.AddModelError("", "Invalid data");
+                ViewData["FormTitle"] = "Edit Booking";
                 return View(model);
+            }
+                
 
             var success = await _bookingService.UpdateBookingAsync(model);
 
@@ -74,6 +86,7 @@ namespace RestaurantMVC.Controllers
             }
 
             ModelState.AddModelError("", "Failed to update booking");
+            ViewData["FormTitle"] = "Edit Booking";
             return View(model);
         }
         [HttpDelete]

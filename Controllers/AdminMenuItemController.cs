@@ -22,13 +22,18 @@ namespace RestaurantMVC.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View(new CreateMenuItemVM());
+            ViewData["FormTitle"] = "Add New Menu Item";
+            return View(new MenuItemVM());
         }
         [HttpPost]
-        public async Task<IActionResult> Create(CreateMenuItemVM model)
+        public async Task<IActionResult> Create(MenuItemVM model)
         {
             if (!ModelState.IsValid)
+            {
+                ViewData["FormTitle"] = "Add New Menu Item";
                 return View(model);
+            }
+                
             var success = await _menuItemService.CreateMenuItemAsync(model);
             if (success)
             {
@@ -36,6 +41,7 @@ namespace RestaurantMVC.Controllers
                 return RedirectToAction("Index", "AdminMenuItem");
             }
             ModelState.AddModelError("", "Failed to create menu item");
+            ViewData["FormTitle"] = "Add New Menu Item";
             return View(model);
         }
         [HttpGet]
@@ -46,7 +52,7 @@ namespace RestaurantMVC.Controllers
             {
                 return NotFound();
             }
-            var editModel = new EditMenuItemVM
+            var editModel = new MenuItemVM
             {
                 Id = menuItem.Id,
                 Name = menuItem.Name,
@@ -59,10 +65,14 @@ namespace RestaurantMVC.Controllers
             return View(editModel);
         }
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, EditMenuItemVM model)
+        public async Task<IActionResult> Edit(int id, MenuItemVM model)
         {
             if (!ModelState.IsValid)
+            {
+                ViewData["FormTitle"] = "Edit Menu Item";
                 return View(model);
+            }
+                
             var success = await _menuItemService.UpdateMenuItemAsync(id, model);
             if (success)
             {
@@ -70,6 +80,7 @@ namespace RestaurantMVC.Controllers
                 return RedirectToAction("Index", "AdminMenuItem");
             }
             ModelState.AddModelError("", "Failed to update menu item");
+            ViewData["FormTitle"] = "Edit Menu Item";
             return View(model);
         }
         [HttpPost]
