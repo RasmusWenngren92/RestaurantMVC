@@ -22,6 +22,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IMenuItemService, MenuItemService>();
 builder.Services.AddScoped<ITableService, TableService>();
+builder.Services.AddScoped<ICustomerBookingService, CustomerBookingService>();
 
 
 var app = builder.Build();
