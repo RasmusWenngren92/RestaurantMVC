@@ -9,6 +9,6 @@ namespace RestaurantMVC.Services.IServices
         Task<bool> CreateMenuItemAsync(CreateMenuItemVM model);
         Task<bool> UpdateMenuItemAsync(int id, EditMenuItemVM model);
         Task<bool> DeleteMenuItemAsync(int id);
-        Task<List<CategoryMenuItemVM>> GetMenuItemsByCategoryAsync();
+        Task<List<CategorisedMenuItemVM>> GetMenuItemsByCategoryAsync();
     }
 }
