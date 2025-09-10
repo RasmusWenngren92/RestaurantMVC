@@ -10,7 +10,7 @@ namespace RestaurantMVC.Services
         {
             _client = clientFactory.CreateClient("TonksuApi");
         }
-        public async Task<bool> CreateMenuItemAsync(CreateMenuItemVM model)
+        public async Task<bool> CreateMenuItemAsync(MenuItemVM model)
         {
             try
             {
@@ -105,7 +105,7 @@ namespace RestaurantMVC.Services
             }
         }
 
-        public async Task<bool> UpdateMenuItemAsync(int id, EditMenuItemVM model)
+        public async Task<bool> UpdateMenuItemAsync(int id, MenuItemVM model)
         {
             try
             {
