@@ -1,21 +1,23 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantMVC.Models;
+using RestaurantMVC.Services.IServices;
 
 namespace RestaurantMVC.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
+        private readonly IMenuItemService _menuItemService;
+        public HomeController(IMenuItemService menuItemService)
         {
-            _logger = logger;
+            _menuItemService = menuItemService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var allItems = await _menuItemService.GetAllMenuItemsAsync();
+            var popularItems = allItems.Where(mi => mi.IsPopular).ToList();
+            return View(popularItems);
         }
 
         public IActionResult Privacy()
