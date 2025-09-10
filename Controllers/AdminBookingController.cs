@@ -1,32 +1,96 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RestaurantMVC.Services.IServices;
+using RestaurantMVC.ViewModel.Bookings;
 
 namespace RestaurantMVC.Controllers
 {
     [Authorize]
     public class AdminBookingController : Controller
     {
-        private readonly HttpClient _httpClient;
-        public AdminBookingController(IHttpClientFactory clientFactory)
+        private readonly IBookingService _bookingService;
+        public AdminBookingController(IBookingService bookingService)
         {
-            _httpClient = clientFactory.CreateClient("TonksuAPI");
+            _bookingService = bookingService;
         }
         [HttpGet]
-        public async Task <IActionResult> Index()
+        public async Task<IActionResult> Index()
         {
-            try
-            {
-                var response = await _httpClient.GetAsync("Bookings");
-            }
-            return View();
+          var bookings = await _bookingService.GetAllBookingsAsync();
+            return View(bookings);
+
         }
+        [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            return View(new CreateBookingVM());
         }
-        public IActionResult Edit()
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateBookingVM model)
         {
-            return View();
+            if (!ModelState.IsValid)
+                return View(model);
+            var success = await _bookingService.CreateBookingAsync(model);
+            if(success)
+            {
+                TempData["SuccessMessage"] = "Booking created successfully";
+                return RedirectToAction("Index");
+            }
+            ModelState.AddModelError("", "Failed to create booking");
+            return View(model);
+
+        }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var booking = await _bookingService.GetBookingAsync(id);
+            if (booking == null)
+            {
+                return NotFound();
+            }
+
+            var editModel = new EditBookingVM
+            {
+                Id = booking.Id,
+                StartDateTime = booking.StartDateTime,
+                NumberOfGuests = booking.NumberOfGuests,
+                TableId = booking.TableNumber
+            };
+
+            return View(editModel);
+        }
+        [HttpPut]
+        public async Task<IActionResult> Edit(int id, EditBookingVM model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var success = await _bookingService.UpdateBookingAsync(model);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Booking updated successfully";
+                return RedirectToAction("Index", "AdminBooking");
+            }
+
+            ModelState.AddModelError("", "Failed to update booking");
+            return View(model);
+        }
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var success = await _bookingService.DeleteBookingAsync(id);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Booking deleted successfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to delete booking";
+            }
+
+            return RedirectToAction("Index", "AdminBooking");
         }
     }
 }
