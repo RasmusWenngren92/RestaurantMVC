@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantMVC.Services.IServices;
 using RestaurantMVC.ViewModel.Bookings;
@@ -34,7 +34,7 @@ namespace RestaurantMVC.Controllers
             if(success)
             {
                 TempData["SuccessMessage"] = "Booking created successfully";
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", "AdminBooking");
             }
             ModelState.AddModelError("", "Failed to create booking");
             return View(model);
