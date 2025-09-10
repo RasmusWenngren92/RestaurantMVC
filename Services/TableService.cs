@@ -10,29 +10,96 @@ namespace RestaurantMVC.Services
         {
             _client = clientFactory.CreateClient("TonksuApi");
         }
-        public Task<bool> CreateTableAsync(CreateTableVM model)
+        public async Task<bool> CreateTableAsync(CreateTableVM model)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var createData = new
+                {
+                    tableNumber = model.TableNumber,
+                    seatingCapacity = model.SeatingCapacity,
+                    isAvailable = model.IsAvailable
+                };
+                var response = await _client.PostAsJsonAsync("Table", createData);
+                return response.IsSuccessStatusCode;
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
         }
 
-        public Task<bool> DeleteTableAsync(int id)
+        public async Task<bool> DeleteTableAsync(int id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var response = await _client.DeleteAsync($"Table/{id}");
+                return response.IsSuccessStatusCode;
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
         }
 
-        public Task<List<TableVM>> GetAllTablesAsync()
+        public async Task<List<TableVM>> GetAllTablesAsync()
         {
-            throw new NotImplementedException();
+            try
+            {
+                var response = await _client.GetAsync("Table");
+                if (response.IsSuccessStatusCode)
+                {
+                    var tables = await response.Content.ReadFromJsonAsync<List<TableVM>>();
+                    return tables ?? new List<TableVM>();
+                }
+                return new List<TableVM>();
+            }
+            catch (Exception)
+            {
+
+                return new List<TableVM>();
+            }
         }
 
-        public Task<TableVM?> GetTableAsync(int id)
+        public async Task<TableVM?> GetTableAsync(int id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var response = await _client.GetAsync($"Table/{id}");
+                if (response.IsSuccessStatusCode)
+                {
+                    var table = await response.Content.ReadFromJsonAsync<TableVM>();
+                    return table;
+                }
+                return null;
+            }
+            catch (Exception)
+            {
+
+                return null;
+            }
         }
 
-        public Task<bool> UpdateTableAsync(int id, EditTableVM model)
+        public async Task<bool> UpdateTableAsync(int id, EditTableVM model)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var updateData = new
+                {
+                    tableNumber = model.TableNumber,
+                    seatingCapacity = model.SeatingCapacity,
+                    isAvailable = model.IsAvailable
+                };
+                var response = await _client.PutAsJsonAsync($"Table/{id}", updateData);
+                return response.IsSuccessStatusCode;
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
         }
     }
 }
