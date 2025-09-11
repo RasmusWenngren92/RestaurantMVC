@@ -4,13 +4,15 @@
 }
 
 <div class="container-fluid px-0">
-    @if (Model.Any())
-    {
-        <partial name="_Carousel" model="Model" />
-    }
+  
 
     <div class="container">
-        <h1 class="text-center mb-4">Welcome to Our Restaurant</h1>
+        <h1 class="text-center mb-4">Konnichiwa and welcome to Tonksu Den</h1>
         <p class="lead text-center">Discover our delicious menu and popular dishes!</p>
+
+        @if (Model.Any())
+        {
+            <partial name="_Carousel" model="Model" />
+        }
     </div>
 </div>
