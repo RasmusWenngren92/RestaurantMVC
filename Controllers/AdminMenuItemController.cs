@@ -9,22 +9,26 @@ namespace RestaurantMVC.Controllers
     public class AdminMenuItemController : Controller
     {
         private readonly IMenuItemService _menuItemService;
+
         public AdminMenuItemController(IMenuItemService menuItemService)
         {
             _menuItemService = menuItemService;
         }
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {
             var menuItem = await _menuItemService.GetAllMenuItemsAsync();
             return View(menuItem);
         }
+
         [HttpGet]
         public IActionResult Create()
         {
             ViewData["FormTitle"] = "Add New Menu Item";
             return View(new MenuItemVM());
         }
+
         [HttpPost]
         public async Task<IActionResult> Create(MenuItemVM model)
         {
@@ -33,7 +37,7 @@ namespace RestaurantMVC.Controllers
                 ViewData["FormTitle"] = "Add New Menu Item";
                 return View(model);
             }
-                
+
             var success = await _menuItemService.CreateMenuItemAsync(model);
             if (success)
             {
@@ -44,6 +48,7 @@ namespace RestaurantMVC.Controllers
             ViewData["FormTitle"] = "Add New Menu Item";
             return View(model);
         }
+
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -64,6 +69,7 @@ namespace RestaurantMVC.Controllers
             };
             return View(editModel);
         }
+
         [HttpPost]
         public async Task<IActionResult> Edit(int id, MenuItemVM model)
         {
@@ -72,7 +78,7 @@ namespace RestaurantMVC.Controllers
                 ViewData["FormTitle"] = "Edit Menu Item";
                 return View(model);
             }
-                
+
             var success = await _menuItemService.UpdateMenuItemAsync(id, model);
             if (success)
             {
@@ -83,6 +89,7 @@ namespace RestaurantMVC.Controllers
             ViewData["FormTitle"] = "Edit Menu Item";
             return View(model);
         }
+
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
@@ -97,6 +104,5 @@ namespace RestaurantMVC.Controllers
             }
             return RedirectToAction("Index", "AdminMenuItem");
         }
-
     }
 }

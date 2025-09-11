@@ -2,7 +2,7 @@
 {
     public class BookingVM
     {
-        public int Id { get; set; } 
+        public int Id { get; set; }
         public string CustomerName { get; set; }
         public int NumberOfGuests { get; set; }
         public int TableNumber { get; set; }

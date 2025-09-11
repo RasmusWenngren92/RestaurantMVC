@@ -6,10 +6,12 @@ namespace RestaurantMVC.Services
     public class TableService : ITableService
     {
         private readonly HttpClient _client;
+
         public TableService(IHttpClientFactory clientFactory)
         {
             _client = clientFactory.CreateClient("TonksuApi");
         }
+
         public async Task<bool> CreateTableAsync(TableVM model)
         {
             try
@@ -25,7 +27,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return false;
             }
         }
@@ -39,7 +40,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return false;
             }
         }
@@ -58,7 +58,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return new List<TableVM>();
             }
         }
@@ -77,7 +76,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return null;
             }
         }
@@ -97,7 +95,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return false;
             }
         }

@@ -10,15 +10,18 @@ namespace RestaurantMVC.Controllers
     public class AuthController : Controller
     {
         private readonly HttpClient _httpClient;
+
         public AuthController(IHttpClientFactory clientFactory)
         {
             _httpClient = clientFactory.CreateClient("TonksuApi");
         }
+
         [HttpGet]
         public IActionResult Login()
         {
             return View();
         }
+
         [HttpPost]
         public async Task<IActionResult> Login(LoginVM loginUser)
         {
@@ -54,6 +57,7 @@ namespace RestaurantMVC.Controllers
 
             return RedirectToAction("Index", "AdminBooking");
         }
+
         [HttpPost]
         public async Task<IActionResult> Logout()
         {

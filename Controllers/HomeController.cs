@@ -8,6 +8,7 @@ namespace RestaurantMVC.Controllers
     public class HomeController : Controller
     {
         private readonly IMenuItemService _menuItemService;
+
         public HomeController(IMenuItemService menuItemService)
         {
             _menuItemService = menuItemService;

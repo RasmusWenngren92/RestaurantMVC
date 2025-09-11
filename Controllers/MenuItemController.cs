@@ -7,10 +7,12 @@ namespace RestaurantMVC.Controllers
     public class MenuItemController : Controller
     {
         private readonly IMenuItemService _menuItemService;
+
         public MenuItemController(IMenuItemService menuItemService)
         {
             _menuItemService = menuItemService;
         }
+
         public async Task<IActionResult> Index()
         {
             var categorizedMenu = await _menuItemService.GetMenuItemsByCategoryAsync();

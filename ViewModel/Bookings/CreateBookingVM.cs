@@ -9,6 +9,7 @@
 
         // Booking details
         public DateTime StartDateTime { get; set; }
+
         public int NumberOfGuests { get; set; }
     }
 }

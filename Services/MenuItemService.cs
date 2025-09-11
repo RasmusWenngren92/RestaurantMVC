@@ -6,10 +6,12 @@ namespace RestaurantMVC.Services
     public class MenuItemService : IMenuItemService
     {
         private readonly HttpClient _client;
+
         public MenuItemService(IHttpClientFactory clientFactory)
         {
             _client = clientFactory.CreateClient("TonksuApi");
         }
+
         public async Task<bool> CreateMenuItemAsync(MenuItemVM model)
         {
             try
@@ -25,11 +27,9 @@ namespace RestaurantMVC.Services
                 };
                 var response = await _client.PostAsJsonAsync("MenuItem", createData);
                 return response.IsSuccessStatusCode;
-
             }
             catch (Exception)
             {
-
                 return false;
             }
         }
@@ -43,7 +43,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return false;
             }
         }
@@ -100,7 +99,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return new List<CategorisedMenuItemVM>();
             }
         }
@@ -123,7 +121,6 @@ namespace RestaurantMVC.Services
             }
             catch (Exception)
             {
-
                 return false;
             }
         }

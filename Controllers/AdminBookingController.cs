@@ -9,23 +9,26 @@ namespace RestaurantMVC.Controllers
     public class AdminBookingController : Controller
     {
         private readonly IBookingService _bookingService;
+
         public AdminBookingController(IBookingService bookingService)
         {
             _bookingService = bookingService;
         }
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {
             var bookings = await _bookingService.GetAllBookingsAsync();
             return View(bookings);
-
         }
+
         [HttpGet]
         public IActionResult Create()
         {
             ViewData["FormTitle"] = "Create Booking";
             return View(new CreateBookingVM());
         }
+
         [HttpPost]
         public async Task<IActionResult> Create(CreateBookingVM model)
         {
@@ -35,7 +38,7 @@ namespace RestaurantMVC.Controllers
                 ViewData["FormTitle"] = "Create Booking";
                 return View(model);
             }
-                
+
             var success = await _bookingService.CreateBookingAsync(model);
             if (success)
             {
@@ -45,8 +48,8 @@ namespace RestaurantMVC.Controllers
             ModelState.AddModelError("", "Failed to create booking");
             ViewData["FormTitle"] = "Create Booking";
             return View(model);
-
         }
+
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -66,6 +69,7 @@ namespace RestaurantMVC.Controllers
 
             return View(editModel);
         }
+
         [HttpPost]
         public async Task<IActionResult> Edit(int id, EditBookingVM model)
         {
@@ -75,7 +79,6 @@ namespace RestaurantMVC.Controllers
                 ViewData["FormTitle"] = "Edit Booking";
                 return View(model);
             }
-                
 
             var success = await _bookingService.UpdateBookingAsync(model);
 
@@ -89,6 +92,7 @@ namespace RestaurantMVC.Controllers
             ViewData["FormTitle"] = "Edit Booking";
             return View(model);
         }
+
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {

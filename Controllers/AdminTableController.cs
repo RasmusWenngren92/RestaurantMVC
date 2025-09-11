@@ -9,22 +9,26 @@ namespace RestaurantMVC.Controllers
     public class AdminTableController : Controller
     {
         private readonly ITableService _tableService;
+
         public AdminTableController(ITableService tableService)
         {
             _tableService = tableService;
         }
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {
             var tables = await _tableService.GetAllTablesAsync();
             return View(tables);
         }
+
         [HttpGet]
         public IActionResult Create()
         {
             ViewData["FormTitle"] = "Add New Table";
             return View(new TableVM());
         }
+
         [HttpPost]
         public async Task<IActionResult> Create(TableVM model)
         {
@@ -33,7 +37,7 @@ namespace RestaurantMVC.Controllers
                 ViewData["FormTitle"] = "Add New Table";
                 return View(model);
             }
-                
+
             var success = await _tableService.CreateTableAsync(model);
             if (success)
             {
@@ -44,6 +48,7 @@ namespace RestaurantMVC.Controllers
             ViewData["FormTitle"] = "Add New Table";
             return View(model);
         }
+
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -61,6 +66,7 @@ namespace RestaurantMVC.Controllers
             };
             return View(editModel);
         }
+
         [HttpPost]
         public async Task<IActionResult> Edit(int id, TableVM model)
         {
@@ -69,7 +75,7 @@ namespace RestaurantMVC.Controllers
                 ViewData["FormTitle"] = "Edit Table";
                 return View(model);
             }
-                
+
             var success = await _tableService.UpdateTableAsync(id, model);
             if (success)
             {
@@ -80,6 +86,7 @@ namespace RestaurantMVC.Controllers
             ViewData["FormTitle"] = "Edit Table";
             return View(model);
         }
+
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
@@ -93,6 +100,5 @@ namespace RestaurantMVC.Controllers
 
             return RedirectToAction("Index", "AdminTable");
         }
-
     }
 }
