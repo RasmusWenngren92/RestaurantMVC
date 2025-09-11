@@ -1,0 +1,38 @@
+﻿@using RestaurantMVC.ViewModel.Bookings
+@model CustomerBookingVM
+@{
+    Layout = "_FormatLayout";
+    ViewData["FormTitle"] = "Book a Table";
+}
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Your Name</label>
+    <input asp-for="Name" class="form-control" required />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Email" class="form-label">Email Address</label>
+    <input asp-for="Email" class="form-control" type="email" required />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Phone" class="form-label">Phone Number</label>
+    <input asp-for="Phone" class="form-control" required />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="StartDateTime" class="form-label">Date & Time</label>
+    <input asp-for="StartDateTime" class="form-control" type="datetime-local" required />
+    <span asp-validation-for="StartDateTime" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="NumberOfGuests" class="form-label">Number of Guests</label>
+    <input asp-for="NumberOfGuests" class="form-control" type="number" min="1" max="12" required />
+    <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+</div>
+
+<p class="text-muted small">We'll automatically find the best available table for your party.</p>
