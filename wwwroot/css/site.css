@@ -1,35 +1,397 @@
+:root {
+    /* Base Color Palette - Japanese/Japandi inspired */
+    --color-deep-charcoal: #2b2620; /* rgb(43, 38, 32) */
+    --color-dark-charcoal: #2f2e2c; /* rgb(47, 46, 44) */
+    --color-charcoal-ink: #343128; /* rgb(52, 49, 40) */
+    --color-muted-brown: #676153; /* rgb(103, 97, 83) */
+    --color-moss-green: #6d7c5b; /* rgb(109, 124, 91) */
+    --color-warm-taupe: #7b7255; /* rgb(123, 114, 85) */
+    --color-soft-clay: #b67c57; /* rgb(182, 124, 87) */
+    --color-rice-paper: #ebe1d5; /* rgb(235, 225, 213) */
+    --color-muted-olive: #8a906c;
+    --color-bamboo-cream: #c0a182;
+    /* Extended palette from your inspiration */
+    --color-sage-green: #7a8471; /* Muted sage */
+    --color-warm-ochre: #c4956c; /* Warm ochre */
+    --color-muted-terracotta: #8b6f63; /* Muted terracotta */
+    /* Semantic color assignments */
+    --color-primary: var(--color-soft-clay);
+    --color-secondary: var(--color-moss-green);
+    --color-background: var(--color-rice-paper);
+    --color-surface: var(--color-charcoal-ink);
+    /* Text hierarchy using your palette */
+    --color-text-primary: var(--color-deep-charcoal); /* High contrast for body text */
+    --color-text-secondary: var(--color-charcoal-ink); /* For headings */
+    --color-text-tertiary: var(--color-warm-taupe); /* For less important text */
+    --color-text-muted: var(--color-muted-brown); /* For form help text, etc. */
+    /* Action-specific colors */
+    --color-success: var(--color-sage-green);
+    --color-warning: var(--color-warm-ochre);
+    --color-danger: var(--color-muted-terracotta);
+}
+
+/* Base HTML Settings */
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* Body and Layout */
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
 }
 
+/* Navigation */
+.navbar {
+    background-color: var(--color-secondary);
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--color-surface);
+}
+
+    .navbar-brand:hover,
+    .navbar-brand:focus,
+    .nav-link:hover,
+    .nav-link:focus {
+        color: var(--color-surface);
+        opacity: 0.8;
+    }
+
+/* Footer */
+footer {
+    background-color: var(--color-surface);
+    color: var(--color-background);
+}
+
+/* Links */
+a {
+    color: var(--color-primary);
+}
+
+    a:hover,
+    a:focus {
+        color: #a56c4d;
+    }
+
+/* Text Utilities */
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn:focus,
+    .btn:active:focus,
+    .btn-link.nav-link:focus,
+    .btn.focus {
+        box-shadow: 0 0 0 0.2rem rgba(182, 124, 87, 0.25);
+    }
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: #a56c4d;
+        border-color: #a56c4d;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(182, 124, 87, 0.3);
+    }
+
+.btn-outline-primary {
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    background: transparent;
+}
+
+    .btn-outline-primary:focus,
+    .btn-outline-primary:active,
+    .btn-outline-primary.active,
+    .btn-outline-primary.focus {
+        border-color: var(--color-primary) !important;
+        box-shadow: 0 0 0 0.2rem rgba(182, 124, 87, 0.25) !important;
+        color: white !important;
+        background-color: var(--color-primary) !important;
+    }
+
+.btn-check:focus + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(182, 124, 87, 0.25) !important;
+}
+
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.btn-outline-light {
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    background: transparent;
+}
+
+    .btn-outline-light:hover,
+    .btn-outline-light:focus {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-color: white;
+        color: white;
+    }
+
+.btn-success {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+    color: white;
+}
+
+    .btn-success:hover,
+    .btn-success:focus {
+        background-color: #6b7362;
+        border-color: #6b7362;
+        color: white;
+    }
+
+.btn:focus:not(:focus-visible),
+.btn:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(182, 124, 87, 0.25) !important;
+}
+
+input[type="radio"]:focus {
+    box-shadow: 0 0 0 0.2rem rgba(182, 124, 87, 0.25) !important;
+    outline: none !important;
+}
+
+*:focus {
+    outline: none !important;
+}
+
+.btn:focus,
+.btn:active:focus {
+    box-shadow: 0 0 0 0.2rem rgba(182, 124, 87, 0.25) !important;
+}
+
+/* Form Styles */
+.form-label {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.form-control {
+    border: 2px solid rgba(123, 114, 85, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+    .form-control:focus,
+    .form-check-input:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(182, 124, 87, 0.1);
+        outline: none;
+    }
+
+/* Alert Styles */
+.alert {
+    border: none;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.alert-warning {
+    background-color: rgba(196, 149, 108, 0.1);
+    border-left-color: var(--color-warning);
+    color: var(--color-warning);
+}
+
+.alert-info {
+    background-color: rgba(109, 124, 91, 0.1);
+    border-left-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+.alert-success {
+    background-color: rgba(122, 132, 113, 0.15);
+    border-left-color: var(--color-success);
+    color: #4a5238;
+}
+
+.alert-danger {
+    background-color: rgba(139, 111, 99, 0.1);
+    border-left-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+/* Carousel Styles */
 .carousel-hero-img {
-    height: 35vh; 
+    height: 35vh;
     object-fit: cover;
-    min-height: 250px; 
-    max-height: 500px; 
+    min-height: 250px;
+    max-height: 500px;
 }
 
 @media (min-width: 768px) {
     .carousel-hero-img {
-        height: 50vh; 
+        height: 50vh;
     }
 }
+
+/* Booking Flow Styles */
+.booking-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.booking-progress {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+    .booking-progress::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 25%;
+        right: 25%;
+        height: 2px;
+        background: rgba(123, 114, 85, 0.2);
+        z-index: 1;
+    }
+
+.progress-step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid rgba(123, 114, 85, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+    .progress-step.active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: white;
+    }
+
+    .progress-step.completed {
+        background: var(--color-success);
+        border-color: var(--color-success);
+        color: white;
+    }
+
+.booking-card {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(52, 49, 40, 0.12);
+    overflow: hidden;
+}
+
+    .booking-card .card-header {
+        background: linear-gradient(135deg, var(--color-secondary), var(--color-moss-green));
+        padding: 1.5rem;
+        border-bottom: none;
+    }
+
+    .booking-card .card-body {
+        padding: 2rem;
+    }
+
+.date-option {
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+    .date-option:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(182, 124, 87, 0.2);
+    }
+
+.booking-summary {
+    background: rgba(109, 124, 91, 0.05);
+    border: 1px solid rgba(109, 124, 91, 0.2);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .booking-container {
+        margin: 1rem auto;
+        padding: 0.5rem;
+    }
+
+    .booking-card .card-body {
+        padding: 1.5rem;
+    }
+
+    .booking-progress {
+        gap: 1rem;
+    }
+
+    .progress-step {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+
+    .booking-progress::before {
+        left: 20%;
+        right: 20%;
+    }
+}
+
+.date-selection-btn,
+.time-selection-btn {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-primary);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+    .date-selection-btn:hover,
+    .time-selection-btn:hover,
+    input[type="radio"]:checked + .date-selection-btn,
+    input[type="radio"]:checked + .time-selection-btn {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(182, 124, 87, 0.2);
+    }
