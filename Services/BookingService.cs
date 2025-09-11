@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using RestaurantMVC.Services.IServices;
+﻿using RestaurantMVC.Services.IServices;
 using RestaurantMVC.ViewModel.Bookings;
 
 namespace RestaurantMVC.Services
@@ -63,6 +62,12 @@ namespace RestaurantMVC.Services
                 };
 
                 var response = await _client.PostAsJsonAsync("Booking", bookingData);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                }
+
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
@@ -111,8 +116,8 @@ namespace RestaurantMVC.Services
                 var searchResponse = await _client.GetAsync($"Customer/search?email={model.CustomerEmail}");
                 if (searchResponse.IsSuccessStatusCode)
                 {
-                    var existingCustomer = await searchResponse.Content.ReadFromJsonAsync<dynamic>();
-                    return (int)existingCustomer.id;
+                    var existingCustomer = searchResponse.Content.ReadFromJsonAsync<CustomerResponsVM>();
+                    return existingCustomer.Id;
                 }
                 var customerData = new
                 {
@@ -124,13 +129,12 @@ namespace RestaurantMVC.Services
                 var createCustomerResponse = await _client.PostAsJsonAsync("Customer", customerData);
                 if (!createCustomerResponse.IsSuccessStatusCode)
                 {
-                   throw new Exception("Failed to create customer");
+                    throw new Exception("Failed to create customer");
                 }
                 var newCustomerId = await createCustomerResponse.Content.ReadFromJsonAsync<int>();
                 return newCustomerId;
-
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 throw;
             }
