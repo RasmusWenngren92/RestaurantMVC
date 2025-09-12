@@ -116,7 +116,7 @@ namespace RestaurantMVC.Services
                 var searchResponse = await _client.GetAsync($"Customer/search?email={model.CustomerEmail}");
                 if (searchResponse.IsSuccessStatusCode)
                 {
-                    var existingCustomer = searchResponse.Content.ReadFromJsonAsync<CustomerResponsVM>();
+                    var existingCustomer = await searchResponse.Content.ReadFromJsonAsync<CustomerResponseVM>();
                     return existingCustomer.Id;
                 }
                 var customerData = new
@@ -131,8 +131,8 @@ namespace RestaurantMVC.Services
                 {
                     throw new Exception("Failed to create customer");
                 }
-                var newCustomerId = await createCustomerResponse.Content.ReadFromJsonAsync<int>();
-                return newCustomerId;
+                var newCustomer = await createCustomerResponse.Content.ReadFromJsonAsync<CustomerResponseVM>();
+                return newCustomer.Id;
             }
             catch (Exception ex)
             {
