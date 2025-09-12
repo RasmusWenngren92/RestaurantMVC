@@ -16,6 +16,10 @@ namespace RestaurantMVC.Controllers
 
         public async Task<IActionResult> Index()
         {
+            if (User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Index", "AdminBooking");
+            }
             var allItems = await _menuItemService.GetAllMenuItemsAsync();
             var popularItems = allItems.Where(mi => mi.IsPopular).ToList();
             return View(popularItems);
