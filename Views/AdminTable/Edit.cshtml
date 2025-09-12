@@ -1,29 +1,178 @@
 ﻿@using RestaurantMVC.ViewModel.Tables
 @model TableVM
 @{
-    Layout = "_FormatLayout";
-    ViewData["FormTitle"] = "Edit Table";
-    ViewData["ActionUrl"] = Url.Action("Edit");
+    ViewData["Title"] = $"Edit Table {Model.TableNumber} - Admin";
+    ViewData["MetaDescription"] = "Edit dining table configuration and settings";
+    Layout = "_AdminLayout";
 }
 
-<div class="row">
-    <div class="col-md-6">
-        <h5 class="mb-3">Table Information</h5>
-        <div class="mb-3">
-            <label asp-for="TableNumber" class="form-label"></label>
-            <input asp-for="TableNumber" class="form-control" required />
-            <span asp-validation-for="TableNumber" class="text-danger"></span>
+<div class="container-fluid">
+    <!-- Header with Navigation -->
+@*     <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-action="Index" class="text-decoration-none">
+                            <i class="bi bi-arrow-left me-1"></i>Table Management
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit Table @Model.TableNumber</li>
+                </ol>
+            </nav>
+            <h1 class="h2 mb-1">Edit Table Configuration</h1>
+            <p class="text-muted">Modify settings for <strong>Table @Model.TableNumber</strong></p>
         </div>
-        <div class="mb-3">
-            <label asp-for="SeatingCapacity" class="form-label"></label>
-            <input asp-for="SeatingCapacity" class="form-control" required />
-            <span asp-validation-for="SeatingCapacity" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="IsAvailable" class="form-label"></label>
-            <input asp-for="IsAvailable" class="form-control" required />
-            <span asp-validation-for="IsAvailable" class="text-danger"></span>
-        </div>
+    </div> *@
 
-    </div>
+    <!-- Form -->
+    <form asp-action="Edit" method="post" novalidate>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card admin-form-card">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Update Table Details
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Table Number -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TableNumber" class="form-label required">
+                                    Table Number
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="TableNumber"
+                                       class="form-control form-control-lg"
+                                       type="number"
+                                       min="1"
+                                       max="999"
+                                       placeholder="e.g., 12" />
+                                <div class="form-text">
+                                    <i class="bi bi-exclamation-triangle me-1 text-warning"></i>
+                                    Changing the table number affects active reservations
+                                </div>
+                                <span asp-validation-for="TableNumber" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Seating Capacity -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SeatingCapacity" class="form-label required">
+                                    Seating Capacity
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="SeatingCapacity" class="form-select form-control-lg">
+                                    <option value="">Select capacity</option>
+                                    <option value="1">1 seat (Bar/Counter)</option>
+                                    <option value="2">2 seats (Intimate)</option>
+                                    <option value="3">3 seats</option>
+                                    <option value="4">4 seats (Standard)</option>
+                                    <option value="5">5 seats</option>
+                                    <option value="6">6 seats (Large)</option>
+                                    <option value="7">7 seats</option>
+                                    <option value="8">8 seats (Extra Large)</option>
+                                    <option value="10">10 seats (Group Table)</option>
+                                    <option value="12">12 seats (Private Dining)</option>
+                                </select>
+                                <div class="form-text">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Capacity changes may affect future reservation availability
+                                </div>
+                                <span asp-validation-for="SeatingCapacity" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Table Status -->
+                        <div class="mb-4">
+                            <label class="form-label">Table Status</label>
+                            <div class="form-check form-switch mt-2">
+                                <input asp-for="IsAvailable"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       id="availableSwitch" />
+                                <label class="form-check-label fw-medium" for="availableSwitch">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Table is available for reservations
+                                </label>
+                            </div>
+                            <div class="form-text">
+                                <i class="bi bi-exclamation-triangle me-1 text-warning"></i>
+                                Disabling this table will make it unavailable for new bookings but won't cancel existing reservations
+                            </div>
+                        </div>
+
+                        <!-- Impact Warning -->
+                        <div class="alert alert-warning border-0">
+                            <h6 class="alert-heading">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                Changes Take Effect Immediately
+                            </h6>
+                            <p class="mb-2">Modifications to this table will:</p>
+                            <ul class="mb-0">
+                                <li>Update reservation availability calculations</li>
+                                <li>Affect the booking system immediately</li>
+                                <li>Not cancel existing reservations for this table</li>
+                                <li>Be reflected in staff interfaces right away</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with Preview and Actions -->
+            <div class="col-lg-4">
+                <!-- Action Buttons -->
+                <div class="card admin-sidebar-card mb-3">
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Update Table
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Back to Tables
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="card admin-sidebar-card border-danger">
+                    <div class="card-header bg-danger bg-opacity-10 border-danger">
+                        <h3 class="h6 mb-0 text-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Danger Zone
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">
+                            Deleting this table will permanently remove it from your floor plan. Any existing reservations will need to be reassigned.
+                        </p>
+                        <button type="button"
+                                class="btn btn-outline-danger btn-sm w-100"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal@(Model.Id)">
+                            <i class="bi bi-trash me-2"></i>
+                            Delete Table
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
 </div>
+
+<!-- Delete Confirmation Modal -->
+@{
+    ViewData["EntityType"] = "table";
+    ViewData["EntityName"] = $"Table {Model.TableNumber}";
+    ViewData["DeleteUrl"] = Url.Action("Delete", "AdminTable", new { id = Model.Id });
+    ViewData["ModalId"] = $"deleteModal{Model.Id}";
+}
+<partial name="_DeleteConfirmationModal" />
+

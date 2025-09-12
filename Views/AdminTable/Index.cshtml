@@ -1,5 +1,235 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using RestaurantMVC.ViewModel.Tables
+@model List<TableVM>
 @{
+    ViewData["Title"] = "Table Management - Admin Dashboard";
+    ViewData["MetaDescription"] = "Restaurant admin dashboard for managing dining tables and seating arrangements";
+    Layout = "_AdminLayout";
+    
+    // Calculate table statistics
+    var totalTables = Model.Count;
+    var availableTables = Model.Count(t => t.IsAvailable);
+    var unavailableTables = totalTables - availableTables;
+    var totalSeatingCapacity = Model.Sum(t => t.SeatingCapacity);
+    var availableSeats = Model.Where(t => t.IsAvailable).Sum(t => t.SeatingCapacity);
+    
+    // Group tables by capacity for better organization
+    var smallTables = Model.Where(t => t.SeatingCapacity <= 2).Count();
+    var mediumTables = Model.Where(t => t.SeatingCapacity >= 3 && t.SeatingCapacity <= 4).Count();
+    var largeTables = Model.Where(t => t.SeatingCapacity >= 5).Count();
 }
+
+<div class="container-fluid">
+    
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="h2 mb-1">Table Management</h1>
+            <p class="text-muted mb-0">Manage dining tables and seating arrangements</p>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Table Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-2 col-6">
+            <div class="dashboard-stat-card">
+                <div class="stat-number">@totalTables</div>
+                <div class="stat-label">Total Tables</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="dashboard-stat-card stat-current">
+                <div class="stat-number">@availableTables</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="dashboard-stat-card @(unavailableTables > 0 ? "stat-warning" : "")">
+                <div class="stat-number">@unavailableTables</div>
+                <div class="stat-label">Out of Service</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="dashboard-stat-card">
+                <div class="stat-number">@totalSeatingCapacity</div>
+                <div class="stat-label">Total Seats</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="dashboard-stat-card stat-upcoming">
+                <div class="stat-number">@availableSeats</div>
+                <div class="stat-label">Available Seats</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="dashboard-stat-card">
+                <div class="stat-number">@(((double)availableSeats / totalSeatingCapacity * 100).ToString("F0"))%</div>
+                <div class="stat-label">Capacity Available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Capacity Overview -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="capacity-overview-card">
+                <h6 class="capacity-title">Small Tables (1-2 seats)</h6>
+                <div class="capacity-count">@smallTables tables</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="capacity-overview-card">
+                <h6 class="capacity-title">Medium Tables (3-4 seats)</h6>
+                <div class="capacity-count">@mediumTables tables</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="capacity-overview-card">
+                <h6 class="capacity-title">Large Tables (5+ seats)</h6>
+                <div class="capacity-count">@largeTables tables</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tables List -->
+    <div class="card admin-table-card">
+        <div class="card-header bg-transparent">
+            <h3 class="h5 mb-0">All Tables</h3>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table admin-table">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Table</th>
+                                <th scope="col">Seating Capacity</th>
+                                <th scope="col">Table Size</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var table in Model.OrderBy(t => t.TableNumber))
+                            {
+                                <tr class="@(!table.IsAvailable ? "table-warning" : "")">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="table-number-badge me-3">
+                                                @table.TableNumber
+                                            </div>
+                                            <div>
+                                                <div class="fw-medium">Table @table.TableNumber</div>
+                                                <small class="text-muted">
+                                                    @if (table.SeatingCapacity <= 2)
+                                                    {
+                                                        <span>Intimate seating</span>
+                                                    }
+                                                    else if (table.SeatingCapacity <= 4)
+                                                    {
+                                                        <span>Standard table</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>Large party table</span>
+                                                    }
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="capacity-badge capacity-@(table.SeatingCapacity <= 2 ? "small" : (table.SeatingCapacity <= 4 ? "medium" : "large"))">
+                                            @table.SeatingCapacity
+                                            @(table.SeatingCapacity == 1 ? "seat" : "seats")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (table.SeatingCapacity <= 2)
+                                        {
+                                            <span class="badge bg-info">Small</span>
+                                        }
+                                        else if (table.SeatingCapacity <= 4)
+                                        {
+                                            <span class="badge bg-primary">Medium</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Large</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (table.IsAvailable)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle me-1"></i>Available
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                <i class="bi bi-x-circle me-1"></i>Out of Service
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @{
+                                            ViewData["EntityId"] = table.Id.ToString();
+                                            ViewData["EntityType"] = "table";
+                                            ViewData["HasView"] = "false";
+                                            ViewData["HasEdit"] = "true";
+                                            ViewData["HasDelete"] = "true";
+                                        }
+                                        <partial name="_AdminButtons" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-table display-4 text-muted mb-3"></i>
+                    <h4>No tables configured</h4>
+                    <p class="text-muted">Set up your dining room by adding your first table.</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add Your First Table
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modals -->
+@foreach (var table in Model)
+{
+    {
+        ViewData["EntityType"] = "table";
+        ViewData["EntityName"] = $"Table {table.TableNumber}";
+        ViewData["DeleteUrl"] = Url.Action("Delete", "AdminTable", new { id = table.Id });
+        ViewData["ModalId"] = $"deleteModal{table.Id}";
+    }
+    <partial name="_DeleteConfirmationModal" />
+}
+
