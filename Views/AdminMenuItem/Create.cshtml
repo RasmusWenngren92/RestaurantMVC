@@ -1,43 +1,171 @@
 ﻿@using RestaurantMVC.ViewModel.MenuItems
 @model MenuItemVM
 @{
-    Layout = "_FormatLayout";
-    ViewData["FormTitle"] = "Create New Menu Item";
-    ViewData["ActionUrl"] = Url.Action("Create");
+    ViewData["Title"] = "Add New Menu Item - Admin";
+    ViewData["MetaDescription"] = "Add a new menu item to your restaurant's menu";
 }
 
-<div class="row">
-    <div class="col-md-6">
-        <h5 class="mb-3">Menu Item Information</h5>
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label"></label>
-            <input asp-for="Name" class="form-control" required />
-            <span asp-validation-for="Name" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label"></label>
-            <input asp-for="Description" class="form-control" required />
-            <span asp-validation-for="Description" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="Category" class="form-label"></label>
-            <input asp-for="Category" class="form-control" required />
-            <span asp-validation-for="Category" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="Price" class="form-label"></label>
-            <input asp-for="Price" class="form-control" />
-            <span asp-validation-for="Price" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="IsPopular" class="form-label"></label>
-            <input asp-for="IsPopular" class="form-control" />
-            <span asp-validation-for="IsPopular" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="ImageUrl" class="form-label"></label>
-            <input asp-for="ImageUrl" class="form-control" />
-            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+<div class="container-fluid">
+   
+    <!-- Header with Navigation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h2 mb-1">Add New Menu Item</h1>
+            <p class="text-muted">Create a new dish or beverage for your menu</p>
         </div>
     </div>
+
+    <!-- Form -->
+    <form asp-action="Create" method="post" novalidate>
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card admin-form-card">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0">
+                            <i class="bi bi-journal-plus me-2"></i>
+                            Item Details
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Item Name -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label required">
+                                    Item Name
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Name"
+                                       class="form-control form-control-lg"
+                                       placeholder="e.g., Chicken Teriyaki"
+                                       maxlength="100" />
+                                <div class="form-text">The name as it appears on your menu</div>
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Category" class="form-label required">
+                                    Category
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="Category" class="form-select form-control-lg">
+                                    <option value="">Select a category</option>
+                                    <option value="Starter">Starter</option>
+                                    
+                                    <option value="MainCourse">Main Course</option>
+                                    
+                                    <option value="Desserts">Desserts</option>
+                                    <option value="Beverages">Beverages</option>
+                                    
+                                </select>
+                                <div class="form-text">Group similar items together</div>
+                                <span asp-validation-for="Category" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label required">
+                                Description
+                                <span class="text-danger">*</span>
+                            </label>
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Describe the dish, ingredients, and preparation style..."
+                                      maxlength="500"></textarea>
+                            <div class="form-text">Help customers understand what makes this dish special</div>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <!-- Price -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Price" class="form-label required">
+                                    Price (SEK)
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">kr</span>
+                                    <input asp-for="Price"
+                                           class="form-control form-control-lg"
+                                           type="number"
+                                           min="0"
+                                           max="2000"
+                                           step="1"
+                                           placeholder="149" />
+                                </div>
+                                <div class="form-text">Price in Swedish kronor</div>
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Popular Item Toggle -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Item Status</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input asp-for="IsPopular"
+                                           class="form-check-input"
+                                           type="checkbox"
+                                           id="popularSwitch" />
+                                    <label class="form-check-label fw-medium" for="popularSwitch">
+                                        <i class="bi bi-star me-1"></i>
+                                        Mark as Popular Item
+                                    </label>
+                                </div>
+                                <div class="form-text">Popular items are featured prominently on your menu</div>
+                            </div>
+                        </div>
+
+                        <!-- Image URL -->
+                        <div class="mb-3">
+                            <label asp-for="ImageUrl" class="form-label">
+                                Image URL
+                                <span class="text-muted">(optional)</span>
+                            </label>
+                            <input asp-for="ImageUrl"
+                                   class="form-control"
+                                   type="url"
+                                   placeholder="https://example.com/images/dish.jpg" />
+                            <div class="form-text">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Add a photo URL to showcase your dish. Recommended size: 400x300px or larger.
+                            </div>
+                            <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with Preview and Actions -->
+            <div class="col-lg-4">
+                <!-- Action Buttons -->
+                <div class="card admin-sidebar-card">
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Create Menu Item
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-2"></i>
+                                Cancel
+                            </a>
+                        </div>
+
+                        <div class="form-help mt-3">
+                            <h6 class="small fw-bold mb-2">Tips for Great Menu Items:</h6>
+                            <ul class="small text-muted mb-0">
+                                <li>Use descriptive, appetizing language</li>
+                                <li>Mention key ingredients or cooking methods</li>
+                                <li>Keep descriptions concise but informative</li>
+                                <li>High-quality images increase orders</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
 </div>
+
+

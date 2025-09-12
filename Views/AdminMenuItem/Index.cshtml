@@ -1,1 +1,184 @@
-﻿
+﻿                                                           @using RestaurantMVC.ViewModel.MenuItems
+@model List<MenuItemVM>
+@{
+    ViewData["Title"] = "Menu Management - Admin Dashboard";
+    ViewData["MetaDescription"] = "Restaurant admin dashboard for managing menu items and categories";
+    Layout = "_AdminLayout";
+    // Group menu items by category for organized display
+    var groupedMenuItems = Model.GroupBy(m => m.Category)
+                              .OrderBy(g => g.Key)
+                              .ToList();
+    
+    var totalItems = Model.Count;
+    var popularItems = Model.Count(m => m.IsPopular);
+    var categories = groupedMenuItems.Count;
+}
+
+<div class="container-fluid">
+   
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="h2 mb-1">Menu Management</h1>
+            <p class="text-muted mb-0">Manage your restaurant's menu items and categories</p>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Menu Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="dashboard-stat-card">
+                <div class="stat-number">@totalItems</div>
+                <div class="stat-label">Total Items</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-stat-card stat-upcoming">
+                <div class="stat-number">@categories</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-stat-card stat-current">
+                <div class="stat-number">@popularItems</div>
+                <div class="stat-label">Popular Items</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Items by Category -->
+    @if (groupedMenuItems.Any())
+    {
+        @foreach (var categoryGroup in groupedMenuItems)
+        {
+            <div class="card admin-table-card mb-4">
+                <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                    <h3 class="h5 mb-0">
+                        @categoryGroup.Key
+                        <span class="badge bg-secondary ms-2">@categoryGroup.Count() items</span>
+                    </h3>
+                    <a asp-action="Create" asp-route-category="@categoryGroup.Key" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-plus me-1"></i>
+                        Add @categoryGroup.Key
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Item</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in categoryGroup.OrderBy(m => m.Name))
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                                {
+                                                    <img src="@item.ImageUrl" 
+                                                         alt="@item.Name" 
+                                                         class="menu-item-thumbnail me-3"
+                                                         onerror="this.style.display='none'" />
+                                                }
+                                                <div>
+                                                    <div class="fw-medium">@item.Name</div>
+                                                    @if (item.IsPopular)
+                                                    {
+                                                        <small class="text-success">
+                                                            <i class="bi bi-star-fill me-1"></i>Popular
+                                                        </small>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="menu-item-description">
+                                                @item.Description
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold menu-item-price">
+                                                @item.Price.ToString("C", System.Globalization.CultureInfo.CreateSpecificCulture("sv-SE"))
+                                            </span>
+                                        </td>
+                                        <td>
+                                            @if (item.IsPopular)
+                                            {
+                                                <span class="badge bg-success">Popular</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">Standard</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @{
+                                                ViewData["EntityId"] = item.Id.ToString();
+                                                ViewData["EntityType"] = "menuitem";
+                                                ViewData["HasView"] = "false"; // Menu items don't need detail view
+                                                ViewData["HasEdit"] = "true";
+                                                ViewData["HasDelete"] = "true";
+                                            }
+                                            <partial name="_AdminButtons" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card admin-table-card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-menu-up display-4 text-muted mb-3"></i>
+                <h4>No menu items found</h4>
+                <p class="text-muted">Start building your menu by adding your first item.</p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Add Your First Menu Item
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Delete Confirmation Modals (one per menu item) -->
+@foreach (var item in Model)
+{
+    {
+        ViewData["EntityType"] = "menu item";
+        ViewData["EntityName"] = item.Name;
+        ViewData["DeleteUrl"] = Url.Action("Delete", "AdminMenuItem", new { id = item.Id });
+        ViewData["ModalId"] = $"deleteModal{item.Id}";
+    }
+    <partial name="_DeleteConfirmationModal" />
+}
