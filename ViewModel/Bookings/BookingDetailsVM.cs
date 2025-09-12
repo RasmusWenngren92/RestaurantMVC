@@ -22,7 +22,6 @@ namespace RestaurantMVC.ViewModel.Bookings
         [Display(Name = "Phone Number")]
         public string Phone { get; set; }
 
-        // Computed properties for display
         public DateTime StartDateTime => SelectedDate.Date.Add(SelectedTime);
 
         public string FormattedDateTime => StartDateTime.ToString("MMMM dd, yyyy 'at' h:mm tt");
