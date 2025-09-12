@@ -1,47 +1,181 @@
 ﻿@using RestaurantMVC.ViewModel.Bookings
 @model CreateBookingVM
 @{
-    Layout = "_FormatLayout"; 
-    ViewData["FormTitle"] = "Create New Booking";
-    ViewData["ActionUrl"] = Url.Action("Create"); 
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Create New Booking - Admin";
+    ViewData["MetaDescription"] = "Create a new booking reservation for a customer";
 }
 
-<div class="row">
-    <div class="col-md-6">
-        <h5 class="mb-3">Customer Information</h5>
-        <div class="mb-3">
-            <label asp-for="CustomerFirstName" class="form-label"></label>
-            <input asp-for="CustomerFirstName" class="form-control" required />
-            <span asp-validation-for="CustomerFirstName" class="text-danger"></span>
+<div class="container-fluid">
+    <!-- Form -->
+    <form asp-action="Create" method="post" novalidate>
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card admin-form-card">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0">
+                            <i class="bi bi-calendar-plus me-2"></i>
+                            New Booking Details
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Customer Information Section -->
+                        <div class="form-section mb-4">
+                            <h6 class="section-title mb-3">
+                                <i class="bi bi-person me-2"></i>
+                                Customer Information
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="CustomerFirstName" class="form-label required">
+                                        First Name
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="CustomerFirstName"
+                                           class="form-control"
+                                           placeholder="e.g., John"
+                                           maxlength="50" />
+                                    <span asp-validation-for="CustomerFirstName" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="CustomerLastName" class="form-label required">
+                                        Last Name
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="CustomerLastName"
+                                           class="form-control"
+                                           placeholder="e.g., Andersson"
+                                           maxlength="50" />
+                                    <span asp-validation-for="CustomerLastName" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="CustomerEmail" class="form-label required">
+                                        Email Address
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="CustomerEmail"
+                                           class="form-control"
+                                           type="email"
+                                           placeholder="customer@example.com" />
+                                    <div class="form-text">We'll send booking confirmation here</div>
+                                    <span asp-validation-for="CustomerEmail" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="CustomerPhone" class="form-label">
+                                        Phone Number
+                                        <span class="text-muted">(optional)</span>
+                                    </label>
+                                    <input asp-for="CustomerPhone"
+                                           class="form-control"
+                                           type="tel"
+                                           placeholder="+46 123 456 789" />
+                                    <div class="form-text">For reservation updates and reminders</div>
+                                    <span asp-validation-for="CustomerPhone" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Booking Details Section -->
+                        <div class="form-section">
+                            <h6 class="section-title mb-3">
+                                <i class="bi bi-calendar-event me-2"></i>
+                                Booking Details
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="StartDateTime" class="form-label required">
+                                        Date & Time
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="StartDateTime"
+                                           class="form-control form-control-lg"
+                                           type="datetime-local"
+                                           min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                                           value="@DateTime.Now.ToLocalTime().ToString("yyyy-MM-ddTHH:mm")" />
+                                    <div class="form-text">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Minimum 1 hour advance booking required
+                                    </div>
+                                    <span asp-validation-for="StartDateTime" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="NumberOfGuests" class="form-label required">
+                                        Number of Guests
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <select asp-for="NumberOfGuests" class="form-select form-control-lg">
+                                        <option value="">Select party size</option>
+                                        <option value="1">1 guest</option>
+                                        <option value="2">2 guests</option>
+                                        <option value="3">3 guests</option>
+                                        <option value="4">4 guests</option>
+                                        <option value="5">5 guests</option>
+                                        <option value="6">6 guests</option>
+                                        <option value="7">7 guests</option>
+                                        <option value="8">8 guests</option>
+                                        <option value="9">9+ guests (large party)</option>
+                                    </select>
+                                    <div class="form-text">Table will be assigned automatically based on availability</div>
+                                    <span asp-validation-for="NumberOfGuests" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info border-0 mt-3">
+                                <h6 class="alert-heading">
+                                    <i class="bi bi-clock me-2"></i>
+                                    Booking Information
+                                </h6>
+@*                                 <ul class="mb-0">
+                                    <li>Standard booking duration is 2 hours</li>
+                                    <li>We're closed on Sundays</li>
+                                    <li>For parties of 8+, please call for special arrangements</li>
+                                    <li>Cancellations accepted up to 2 hours before reservation</li>
+                                </ul> *@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with Preview -->
+            <div class="col-lg-4">
+                <!-- Action Buttons -->
+                <div class="card admin-sidebar-card">
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Create Booking
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-2"></i>
+                                Cancel
+                            </a>
+                        </div>
+
+                        <div class="booking-help mt-3">
+                            <h6 class="small fw-bold mb-2">Admin Booking Tips:</h6>
+                            <ul class="small text-muted mb-0">
+                                <li>Double-check customer contact details</li>
+                                <li>Verify date and time accuracy</li>
+                                <li>Consider table preferences for regular guests</li>
+                                <li>Note any special requirements in follow-up</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="mb-3">
-            <label asp-for="CustomerLastName" class="form-label"></label>
-            <input asp-for="CustomerLastName" class="form-control" required />
-            <span asp-validation-for="CustomerLastName" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="CustomerEmail" class="form-label"></label>
-            <input asp-for="CustomerEmail" class="form-control" type="email" required />
-            <span asp-validation-for="CustomerEmail" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="CustomerPhone" class="form-label"></label>
-            <input asp-for="CustomerPhone" class="form-control" />
-            <span asp-validation-for="CustomerPhone" class="text-danger"></span>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <h5 class="mb-3">Booking Details</h5>
-        <div class="mb-3">
-            <label asp-for="StartDateTime" class="form-label">Date & Time</label>
-            <input asp-for="StartDateTime" class="form-control" type="datetime-local" required />
-            <span asp-validation-for="StartDateTime" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="NumberOfGuests" class="form-label">Number of Guests</label>
-            <input asp-for="NumberOfGuests" class="form-control" type="number" min="1" required />
-            <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
-        </div>
-        <p class="text-muted small">Table will be automatically assigned based on availability</p>
-    </div>
+    </form>
 </div>
+
+
+

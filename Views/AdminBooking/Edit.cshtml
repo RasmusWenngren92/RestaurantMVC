@@ -1,24 +1,236 @@
 ﻿@using RestaurantMVC.ViewModel.Bookings
 @model EditBookingVM
 @{
-    Layout = "_FormatLayout";
-    ViewData["FormTitle"] = "Edit Booking";
-    ViewData["ActionUrl"] = Url.Action("Edit");
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Booking - Admin";
+    ViewData["MetaDescription"] = "Edit booking reservation details and settings";
 }
 
-<div class="row">
-    <div class="col-md-6">
-        <h5 class="mb-3">Booking Details</h5>
-        <div class="mb-3">
-            <label asp-for="StartDateTime" class="form-label">Date & Time</label>
-            <input asp-for="StartDateTime" class="form-control" type="datetime-local" required />
-            <span asp-validation-for="StartDateTime" class="text-danger"></span>
+<div class="container-fluid">
+    <!-- Form -->
+    <form asp-action="Edit" method="post" novalidate>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card admin-form-card">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Update Booking Details
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Booking Details Section -->
+                        <div class="form-section">
+                            <h6 class="section-title mb-3">
+                                <i class="bi bi-calendar-event me-2"></i>
+                                Reservation Details
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="StartDateTime" class="form-label required">
+                                        Date & Time
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="StartDateTime"
+                                           class="form-control form-control-lg"
+                                           type="datetime-local"
+                                           min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                                    <div class="form-text">
+                                        <i class="bi bi-exclamation-triangle me-1 text-warning"></i>
+                                        Changes affect table availability immediately
+                                    </div>
+                                    <span asp-validation-for="StartDateTime" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="NumberOfGuests" class="form-label required">
+                                        Number of Guests
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <select asp-for="NumberOfGuests" class="form-select form-control-lg">
+                                        <option value="">Select party size</option>
+                                        <option value="1">1 guest</option>
+                                        <option value="2">2 guests</option>
+                                        <option value="3">3 guests</option>
+                                        <option value="4">4 guests</option>
+                                        <option value="5">5 guests</option>
+                                        <option value="6">6 guests</option>
+                                        <option value="7">7 guests</option>
+                                        <option value="8">8 guests</option>
+                                        <option value="9">9+ guests (large party)</option>
+                                    </select>
+                                    <div class="form-text">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Table assignment will be recalculated if changed
+                                    </div>
+                                    <span asp-validation-for="NumberOfGuests" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Table Assignment Info -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="TableId" class="form-label">
+                                        Assigned Table
+                                        <span class="text-muted">(system managed)</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-table"></i>
+                                        </span>
+                                        <input asp-for="TableId"
+                                               class="form-control"
+                                               readonly
+                                               placeholder="Auto-assigned based on party size" />
+                                    </div>
+                                    <div class="form-text">
+                                        Table assignment updates automatically based on availability
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Booking Duration</label>
+                                    <div class="form-control-plaintext">
+                                        <i class="bi bi-clock me-2"></i>
+                                        2 hours (standard reservation)
+                                    </div>
+                                    <div class="form-text">
+                                        Contact customer for extended dining requests
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Impact Warning -->
+                            <div class="alert alert-warning border-0 mt-3">
+                                <h6 class="alert-heading">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    Important: Changes Take Effect Immediately
+                                </h6>
+                                <p class="mb-2">Modifying this booking will:</p>
+                                <ul class="mb-0">
+                                    <li>Update table availability calculations</li>
+                                    <li>Potentially reassign the table if party size changes</li>
+                                    <li>Affect other customers' booking options</li>
+                                    <li>Require customer notification if significant changes are made</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with Current Status -->
+            <div class="col-lg-4">
+                <!-- Current Booking Status -->
+                <div class="card admin-sidebar-card mb-3">
+                    <div class="card-header">
+                        <h3 class="h6 mb-0">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Current Booking
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="booking-status">
+                            <div class="status-item">
+                                <span class="status-label">Booking ID:</span>
+                                <span class="status-value">#@Model.Id</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Current Date & Time:</span>
+                                <span class="status-value preview-datetime">@Model.StartDateTime.ToString("yyyy-MM-dd HH:mm")</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Current Party Size:</span>
+                                <span class="status-value preview-guests">@Model.NumberOfGuests @(Model.NumberOfGuests == 1 ? "guest" : "guests")</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Current Table:</span>
+                                <span class="status-value">Table @Model.TableId</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Duration:</span>
+                                <span class="status-value">2 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Communication -->
+                <div class="card admin-sidebar-card mb-3">
+                    <div class="card-header">
+                        <h3 class="h6 mb-0">
+                            <i class="bi bi-chat-dots me-2"></i>
+                            Customer Notification
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">
+                            After making changes, consider contacting the customer to inform them of the updates.
+                        </p>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="copyBookingDetails()">
+                                <i class="bi bi-copy me-1"></i>
+                                Copy Booking Details
+                            </button>
+                            <a href="mailto:" class="btn btn-outline-secondary btn-sm" id="emailCustomer">
+                                <i class="bi bi-envelope me-1"></i>
+                                Email Customer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card admin-sidebar-card mb-3">
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Update Booking
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Back to Bookings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="card admin-sidebar-card border-danger">
+                    <div class="card-header bg-danger bg-opacity-10 border-danger">
+                        <h3 class="h6 mb-0 text-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Cancel Booking
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">
+                            Canceling this booking will free up the table and cannot be undone. Make sure to inform the customer.
+                        </p>
+                        <button type="button"
+                                class="btn btn-outline-danger btn-sm w-100"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal@(Model.Id)">
+                            <i class="bi bi-trash me-2"></i>
+                            Cancel Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="mb-3">
-            <label asp-for="NumberOfGuests" class="form-label">Number of Guests</label>
-            <input asp-for="NumberOfGuests" class="form-control" type="number" min="1" required />
-            <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
-        </div>
-        <p class="text-muted small">Table will be automatically assigned based on availability</p>
-    </div>
+    </form>
 </div>
+
+<!-- Delete Confirmation Modal -->
+@{
+    ViewData["EntityType"] = "booking";
+    ViewData["EntityName"] = $"Booking #{Model.Id}";
+    ViewData["DeleteUrl"] = Url.Action("Delete", "AdminBooking", new { id = Model.Id });
+    ViewData["ModalId"] = $"deleteModal{Model.Id}";
+}
+<partial name="_DeleteConfirmationModal" />
+
+

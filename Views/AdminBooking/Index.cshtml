@@ -1,40 +1,377 @@
 ﻿@using RestaurantMVC.ViewModel.Bookings
 @model List<BookingVM>
+@{
+    ViewData["Title"] = "Booking Management - Admin Dashboard";
+    ViewData["MetaDescription"] = "Restaurant admin dashboard for managing reservations and bookings";
+    Layout = "_AdminLayout";
 
-<h2>Booking Management</h2>
-
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    // Get view parameters
+    var currentView = Context.Request.Query["view"].FirstOrDefault() ?? "today";
+    var selectedDateParam = Context.Request.Query["selectedDate"].FirstOrDefault();
+    var selectedDate = DateTime.TryParse(selectedDateParam, out var parsedDate) ? parsedDate : DateTime.Today;
+    
+    // Group bookings by date for calendar and filtering
+    var bookingsByDate = Model.GroupBy(b => b.StartDateTime.Date)
+                             .ToDictionary(g => g.Key, g => g.ToList());
+    
+    // Today's bookings (for today view)
+    var todayBookings = bookingsByDate.ContainsKey(DateTime.Today) 
+                       ? bookingsByDate[DateTime.Today] 
+                       : new List<BookingVM>();
+    
+    // Selected date bookings (for calendar date view)
+    var selectedDateBookings = bookingsByDate.ContainsKey(selectedDate) 
+                              ? bookingsByDate[selectedDate] 
+                              : new List<BookingVM>();
+    
+    // Display bookings (either today or selected date)
+    var displayBookings = currentView == "today" ? todayBookings : selectedDateBookings;
+    var displayDate = currentView == "today" ? DateTime.Today : selectedDate;
+    
+    // Calendar month calculation
+    var calendarDate = currentView == "calendar" ? selectedDate : DateTime.Today;
+    var firstDayOfMonth = new DateTime(calendarDate.Year, calendarDate.Month, 1);
+    var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
+    var startCalendarDate = firstDayOfMonth.AddDays(-(int)firstDayOfMonth.DayOfWeek);
+    var endCalendarDate = lastDayOfMonth.AddDays(6 - (int)lastDayOfMonth.DayOfWeek);
+    
+    // Calculate stats
+    var totalToday = todayBookings.Count;
+    var upcomingToday = todayBookings.Count(b => b.StartDateTime > DateTime.Now);
+    var currentlyDining = todayBookings.Count(b => b.StartDateTime <= DateTime.Now && b.EndDateTime >= DateTime.Now);
+    var totalGuestsToday = todayBookings.Sum(b => b.NumberOfGuests);
 }
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
-}
-<div class="mb-3">
-    <a asp-action="Create" class="btn btn-primary">Create New Booking</a>
-</div>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Customer</th>
-            <th>Guests</th>
-            <th>Table</th>
-            <th>Date & Time</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var booking in Model)
-        {
-            <tr>
-                <td>@booking.CustomerName</td>
-                <td>@booking.NumberOfGuests</td>
-                <td>Table @booking.TableNumber</td>
-                <td>@booking.FormattedDateTime</td>
-                <td><span class="badge">@booking.StatusText</span></td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="container-fluid">
+    <!-- Header with View Toggle -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="h2 mb-1">Booking Management</h1>
+            <p class="text-muted mb-0">
+                @if (currentView == "today")
+                {
+                    <span>@DateTime.Today.ToString("dddd, MMMM dd, yyyy")</span>
+                }
+                else
+                {
+                    <span>@selectedDate.ToString("dddd, MMMM dd, yyyy")</span>
+                }
+            </p>
+        </div>
+        <div class="col-md-4 text-end">
+            <!-- View Toggle -->
+            <div class="btn-group" role="group" aria-label="View toggle">
+                <a href="@Url.Action("Index", new { view = "today" })" 
+                   class="btn @(currentView == "today" ? "btn-primary" : "btn-outline-primary")">
+                    <i class="bi bi-calendar-day me-1"></i>
+                    Today
+                </a>
+                <a href="@Url.Action("Index", new { view = "calendar", selectedDate = DateTime.Today.ToString("yyyy-MM-dd") })" 
+                   class="btn @(currentView == "calendar" ? "btn-primary" : "btn-outline-primary")">
+                    <i class="bi bi-calendar3 me-1"></i>
+                    Calendar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (currentView == "calendar")
+    {
+        <!-- Calendar View -->
+        <div class="calendar-container mb-4">
+            <!-- Calendar Header -->
+            <div class="calendar-header">
+                <div class="row align-items-center mb-3">
+                    <div class="col-md-4">
+                        <a href="@Url.Action("Index", new { view = "calendar", selectedDate = firstDayOfMonth.AddMonths(-1).ToString("yyyy-MM-dd") })" 
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-chevron-left"></i>
+                            Previous
+                        </a>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h3 class="calendar-month-title">
+                            @calendarDate.ToString("MMMM yyyy")
+                        </h3>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <a href="@Url.Action("Index", new { view = "calendar", selectedDate = firstDayOfMonth.AddMonths(1).ToString("yyyy-MM-dd") })" 
+                           class="btn btn-outline-secondary">
+                            Next
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid">
+                <table class="table table-borderless calendar-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="calendar-day-header">Sun</th>
+                            <th scope="col" class="calendar-day-header">Mon</th>
+                            <th scope="col" class="calendar-day-header">Tue</th>
+                            <th scope="col" class="calendar-day-header">Wed</th>
+                            <th scope="col" class="calendar-day-header">Thu</th>
+                            <th scope="col" class="calendar-day-header">Fri</th>
+                            <th scope="col" class="calendar-day-header">Sat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var currentCalendarDate = startCalendarDate;
+                        }
+                        @for (int week = 0; week < 6 && currentCalendarDate <= endCalendarDate; week++)
+                        {
+                            <tr>
+                                @for (int day = 0; day < 7; day++)
+                                {
+                                    var dayBookings = bookingsByDate.ContainsKey(currentCalendarDate) 
+                                                    ? bookingsByDate[currentCalendarDate].Count 
+                                                    : 0;
+                                    var isCurrentMonth = currentCalendarDate.Month == calendarDate.Month;
+                                    var isToday = currentCalendarDate.Date == DateTime.Today;
+                                    var isSelected = currentCalendarDate.Date == selectedDate.Date;
+                                    var isPast = currentCalendarDate.Date < DateTime.Today;
+                                    var dateString = currentCalendarDate.ToString("yyyy-MM-dd");
+                                    var ariaLabel = $"{currentCalendarDate.ToString("MMMM dd, yyyy")} - {dayBookings} {(dayBookings == 1 ? "booking" : "bookings")}";
+                                    
+                                    <td class="calendar-day-cell">
+                                        <a href="@Url.Action("Index", new { view = "calendar", selectedDate = dateString })" 
+                                           class="calendar-day-link @(isCurrentMonth ? "" : "other-month") @(isToday ? "today" : "") @(isSelected ? "selected" : "") @(isPast ? "past" : "")"
+                                           aria-label="@ariaLabel">
+                                            <div class="calendar-day-number">@currentCalendarDate.Day</div>
+                                            @if (dayBookings > 0)
+                                            {
+                                                <div class="calendar-booking-count">
+                                                    <span class="booking-badge">@dayBookings</span>
+                                                </div>
+                                            }
+                                        </a>
+                                    </td>
+                                    currentCalendarDate = currentCalendarDate.AddDays(1);
+                                }
+                            </tr>
+                            @if (currentCalendarDate.Month != calendarDate.Month && currentCalendarDate > lastDayOfMonth)
+                            {
+                                break;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <!-- Dashboard Stats -->
+    @if (currentView == "today")
+    {
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="dashboard-stat-card">
+                    <div class="stat-number">@totalToday</div>
+                    <div class="stat-label">Total Today</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-stat-card stat-upcoming">
+                    <div class="stat-number">@upcomingToday</div>
+                    <div class="stat-label">Upcoming</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-stat-card stat-current">
+                    <div class="stat-number">@currentlyDining</div>
+                    <div class="stat-label">Currently Dining</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-stat-card">
+                    <div class="stat-number">@totalGuestsToday</div>
+                    <div class="stat-label">Total Guests</div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="dashboard-stat-card">
+                    <div class="stat-number">@selectedDateBookings.Count</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-stat-card stat-upcoming">
+                    <div class="stat-number">@selectedDateBookings.Sum(b => b.NumberOfGuests)</div>
+                    <div class="stat-label">Total Guests</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-stat-card">
+                    <div class="stat-number">@selectedDateBookings.Count(b => b.StartDateTime.Hour < 17)</div>
+                    <div class="stat-label">Lunch Service</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-stat-card">
+                    <div class="stat-number">@selectedDateBookings.Count(b => b.StartDateTime.Hour >= 17)</div>
+                    <div class="stat-label">Dinner Service</div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Bookings Table -->
+    <div class="card admin-table-card">
+        <div class="card-header bg-transparent">
+            <h3 class="h5 mb-0">
+                @if (currentView == "today")
+                {
+                    <span>Today's Reservations</span>
+                }
+                else
+                {
+                    <span>Reservations for @selectedDate.ToString("MMMM dd, yyyy")</span>
+                }
+            </h3>
+        </div>
+        <div class="card-body p-0">
+            @if (displayBookings.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover admin-table">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Time</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Guests</th>
+                                <th scope="col">Table</th>
+                                <th scope="col">Contact</th>
+                                @if (currentView == "today")
+                                {
+                                    <th scope="col">Status</th>
+                                }
+                                <th scope="col" class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in displayBookings.OrderBy(b => b.StartDateTime))
+                            {
+                                <tr class="@(currentView == "today" && booking.IsCurrent ? "table-warning" : (currentView == "today" && booking.IsCompleted ? "table-light" : ""))">
+                                    <td class="fw-bold">
+                                        @booking.FormattedStartTime
+                                        <small class="d-block text-muted">@booking.FormattedDate</small>
+                                    </td>
+                                    <td>
+                                        <div class="fw-medium">@booking.CustomerName</div>
+                                        @if (booking.HasPhone)
+                                        {
+                                            <small class="text-muted">@booking.CustomerPhone</small>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">@booking.NumberOfGuests</span>
+                                    </td>
+                                    <td>
+                                        <span class="fw-medium">Table @booking.TableNumber</span>
+                                    </td>
+                                    <td>
+                                        @if (booking.HasEmail)
+                                        {
+                                            <a href="mailto:@booking.CustomerEmail" class="text-decoration-none">
+                                                <i class="bi bi-envelope me-1"></i>
+                                                <span class="d-none d-lg-inline">@booking.CustomerEmail</span>
+                                            </a>
+                                        }
+                                    </td>
+                                    @if (currentView == "today")
+                                    {
+                                        <td>
+                                            @if (booking.IsCurrent)
+                                            {
+                                                <span class="badge bg-success">Dining</span>
+                                            }
+                                            else if (booking.IsUpcoming)
+                                            {
+                                                <span class="badge bg-primary">Upcoming</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">Completed</span>
+                                            }
+                                        </td>
+                                    }
+                                    <td>
+                                        @{
+                                            ViewData["EntityId"] = booking.Id.ToString();
+                                            ViewData["EntityType"] = "booking";
+                                            ViewData["HasView"] = "true";
+                                            ViewData["HasEdit"] = "true";
+                                            ViewData["HasDelete"] = "true";
+                                        }
+                                        <partial name="_AdminButtons" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-calendar-x display-4 text-muted mb-3"></i>
+                    <h4>
+                        @if (currentView == "today")
+                        {
+                            <span>No reservations today</span>
+                        }
+                        else
+                        {
+                            <span>No reservations for @selectedDate.ToString("MMMM dd")</span>
+                        }
+                    </h4>
+                    <p class="text-muted">Create a new booking to get started.</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Create New Booking
+                    </a>
+                    
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+<!-- Delete Confirmation Modals -->
+@foreach (var booking in displayBookings)
+{
+    {
+        ViewData["EntityType"] = "booking";
+        ViewData["EntityName"] = $"Booking #{booking.Id}";
+        ViewData["DeleteUrl"] = Url.Action("Delete", "AdminBooking", new { id = booking.Id });
+        ViewData["ModalId"] = $"deleteModal{booking.Id}";
+    }
+    <partial name="_DeleteConfirmationModal" />
+}
