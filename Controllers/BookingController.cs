@@ -147,6 +147,9 @@ namespace RestaurantMVC.Controllers
             {
                 // Call time slots API
                 var response = await _client.GetAsync($"booking/available-timeslots?date={dateString}&partySize={partySize}");
+                Console.WriteLine($"Availability API Status: {response.StatusCode}");
+                var content = await response.Content.ReadAsStringAsync();
+                Console.WriteLine($"Availability API Response: {content}");
 
                 if (response.IsSuccessStatusCode)
                 {
