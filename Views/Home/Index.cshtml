@@ -1,18 +1,59 @@
 ﻿@model List<RestaurantMVC.ViewModel.MenuItems.MenuItemVM>
 @{
-    ViewData["Title"] = "Home Page";
+    // SEO Optimization for Homepage
+    ViewData["Title"] = "Tonksu Den - Authentic Japanese Restaurant in Stockholm";
+    ViewData["MetaDescription"] = "Experience authentic Japanese cuisine at Tonksu Den in Stockholm. Fresh sushi, traditional tonkatsu, and seasonal specialties. Book your table online for an unforgettable dining experience.";
+    ViewData["MetaKeywords"] = "Japanese restaurant Stockholm, sushi Stockholm, tonkatsu restaurant, authentic Japanese food, fresh sashimi, traditional Japanese cuisine Stockholm, restaurant reservations Stockholm";
+
+    // Open Graph tags for social sharing
+    ViewData["OgTitle"] = "Tonksu Den - Stockholm's Premier Japanese Restaurant";
+    ViewData["OgDescription"] = "Discover authentic Japanese flavors in the heart of Stockholm. Fresh ingredients, traditional techniques, modern presentation.";
+    ViewData["OgType"] = "restaurant";
+    ViewData["OgImage"] = "/images/restaurant-hero.jpg"; // You'll need this image
+
+    // Location-specific SEO
+    ViewData["GeoRegion"] = "SE-AB"; // Stockholm County
+    ViewData["GeoPlacename"] = "Stockholm";
+    ViewData["GeoPosition"] = "59.3293;18.0686"; // Stockholm coordinates
 }
 
 <div class="container-fluid px-0">
   
 
     <div class="container">
-        <h1 class="text-center mb-4">Konnichiwa and welcome to Tonksu Den</h1>
-        <p class="lead text-center">Discover our delicious menu and popular dishes!</p>
+     <header class="test-center mb-5">
+         <h1 class="display-4 mb-3">Welcome to tonksu Den</h1>
+            <p class="lead">Stockholm's premier destination for authentic Japanese cuisine</p>
+            <p class="text-muted">Experience the perfect harmony of traditional flavors and modern presentation</p>
+     </header>
+        <main>
+            <section aria-labelledby="popular-dishes" class="mb-5">
+                <h2 id="popular-dishes" class="text-center mb-4">Popular Dishes</h2>
+                <p class="text-center mb-4">Discover our most beloved creations, crafted with the finest ingredients</p>
 
-        @if (Model.Any())
-        {
-            <partial name="_Carousel" model="Model" />
-        }
+                @if (Model.Any())
+                {
+                    <partial name="_Carousel" model="Model" />
+                }
+                else
+                {
+                    <div class="text-center">
+                        <p class="lead">Our menu is being updated. Please visit us soon!</p>
+                    </div>
+                }
+            </section>
+
+           
+            <section class="text-center py-5 bg-light rounded" aria-labelledby="reservation-cta">
+                <h2 id="reservation-cta" class="h3 mb-3">Ready to Experience Authentic Japanese Cuisine?</h2>
+                <p class="mb-4">Book your table now and embark on a culinary journey to Japan</p>
+                <a asp-controller="Booking" asp-action="NumberOfGuests" class="btn btn-primary btn-lg">
+                    Reserve Your Table
+                </a>
+                <div class="mt-3">
+                    <small class="text-muted">Or call us at <a href="tel:+46812345678">+46 8 123 45 67</a></small>
+                </div>
+            </section>
+        </main>
     </div>
 </div>
