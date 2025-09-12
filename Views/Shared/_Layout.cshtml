@@ -4,7 +4,43 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Tonksu Den</title>
+
+    <title>@(ViewData["Title"] ?? "Tonksu Den - Authentic Japanese Restaurant")</title>
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "Experience authentic Japanese cuisine at Tonksu Den. Fresh sushi, traditional tonkatsu, and seasonal specialties in a serene Japanese atmosphere. Book your table today.")" />
+    <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "Japanese restaurant, sushi, tonkatsu, authentic Japanese food, fresh sashimi, traditional Japanese cuisine, restaurant reservations")" />
+    <meta name="author" content="Tonksu Den" />
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Tonksu Den - Authentic Japanese Restaurant")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Experience authentic Japanese cuisine at Tonksu Den. Fresh sushi, traditional tonkatsu, and seasonal specialties.")" />
+    <meta property="og:image" content="@(ViewData["OgImage"] ?? "/images/restaurant-hero.jpeg")" />
+    <meta property="og:url" content="@(ViewData["CanonicalUrl"] ?? "https://tonksu-den.se" + Context.Request.Path)" />
+    <meta property="og:type" content="@(ViewData["OgType"] ?? "website")" />
+    <meta property="og:site_name" content="Tonksu Den" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Tonksu Den - Authentic Japanese Restaurant")" />
+    <meta name="twitter:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Experience authentic Japanese cuisine at Tonksu Den.")" />
+    <meta name="twitter:image" content="@(ViewData["OgImage"] ?? "/images/restaurant-hero.jpeg")" />
+
+    <!-- Local Business Information -->
+    <meta name="geo.region" content="@(ViewData["GeoRegion"] ?? "SE-AB")" />
+    <meta name="geo.placename" content="@(ViewData["GeoPlacename"] ?? "Stockholm")" />
+    <meta name="geo.position" content="@(ViewData["GeoPosition"] ?? "59.3293;18.0686")" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="@(ViewData["CanonicalUrl"] ?? "https://tonksu-den.se" + Context.Request.Path)" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/RestaurantMVC.styles.css" asp-append-version="true" />
@@ -14,11 +50,19 @@
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Tonksu Den</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+                <!-- FIXED: Proper Bootstrap 5 hamburger toggle -->
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                <!-- FIXED: Everything inside collapsible menu -->
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
@@ -29,40 +73,50 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Booking" asp-action="Index">Book a Table</a>
                         </li>
-
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+
+                    <!-- FIXED: Auth section inside collapsible menu -->
+                    <div class="navbar-nav">
+                        @{
+                            var hasJwt = Context.Request.Cookies.ContainsKey("jwtToken");
+                        }
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="nav-item d-flex align-items-center flex-column flex-sm-row">
+                                <span class="navbar-text me-2">
+                                    @(User.FindFirst("unique_name")?.Value ?? "Unknown")
+                                </span>
+                                <small class="navbar-text text-muted me-2 d-none d-md-inline">
+                                    @(User.FindFirst("email")?.Value ?? "") | @(User.FindFirst("role")?.Value ?? "")
+                                </small>
+                            </div>
+                        }
+
+                        @if (hasJwt)
+                        {
+                            <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn" style="color:var(--color-danger); background-color: var(--color-background)">
+                                    <i class="bi bi-box-arrow-right me-1"></i>
+                                    <span class="d-none d-sm-inline">Logout</span>
+                                    <span class="d-sm-none">Logout</span>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Auth" asp-action="Login" class="d-inline">
+                                <button type="submit" class="btn" style="color:var(--color-success); background-color:var(--color-background)">
+                                    <i class="bi bi-box-arrow-right me-1"></i>
+                                    <span class="d-none d-sm-inline">Login</span>
+                                    <span class="d-sm-none">Login</span>
+                                </button>
+                            </form>
+                        }
+                    </div>
                 </div>
-                @{
-                    var hasJwt = Context.Request.Cookies.ContainsKey("jwtToken");
-                }
-                @if (User?.Identity?.IsAuthenticated == true)
-                {
-                    <span>@(User.FindFirst("unique_name")?.Value ?? "Unknown")</span>
-                    <span class="m-2">@(User.FindFirst("email")?.Value ?? "") | @(User.FindFirst("role")?.Value ?? "")</span>
-                }
-
-                 @if (hasJwt)
-                    {
-                        <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
-                         <button type="submit" class="btn btn-danger">
-                           <i class="bi bi-box-arrow-right"></i>Logout
-                         </button>
-                        </form>
-                    }
-                    else
-                    {
-
-                        <form asp-controller="Auth" asp-action="Login" class="d-inline">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-box-arrow-right"></i>Login
-                            </button>
-                        </form>
-                        
-                    }
-                
             </div>
         </nav>
     </header>
@@ -77,9 +131,5 @@
             &copy; 2025 - Tonksu Den - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
