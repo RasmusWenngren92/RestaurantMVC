@@ -16,9 +16,10 @@ namespace RestaurantMVC.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(DateTime? selectedDate = null, string view = "today")
         {
             var bookings = await _bookingService.GetAllBookingsAsync();
+
             return View(bookings);
         }
 
@@ -93,7 +94,7 @@ namespace RestaurantMVC.Controllers
             return View(model);
         }
 
-        [HttpDelete]
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             var success = await _bookingService.DeleteBookingAsync(id);
