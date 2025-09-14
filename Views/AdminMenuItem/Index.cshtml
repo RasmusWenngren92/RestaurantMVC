@@ -169,16 +169,16 @@
             </div>
         </div>
     }
+    @foreach (var item in Model)
+    {
+        {
+            ViewData["EntityType"] = "menu item";
+            ViewData["EntityName"] = item.Name;
+            ViewData["DeleteUrl"] = Url.Action("Delete", "AdminMenuItem", new { id = item.Id });
+            ViewData["ModalId"] = $"deleteModal{item.Id}";
+        }
+        <partial name="_DeleteConfirmationModal" />
+    }
 </div>
 
-<!-- Delete Confirmation Modals (one per menu item) -->
-@foreach (var item in Model)
-{
-    {
-        ViewData["EntityType"] = "menu item";
-        ViewData["EntityName"] = item.Name;
-        ViewData["DeleteUrl"] = Url.Action("Delete", "AdminMenuItem", new { id = item.Id });
-        ViewData["ModalId"] = $"deleteModal{item.Id}";
-    }
-    <partial name="_DeleteConfirmationModal" />
-}
+

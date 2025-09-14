@@ -203,14 +203,12 @@
             </div>
         </div>
     </form>
-</div>
-
-<!-- Delete Confirmation Modal -->
-@{
+@{ 
     ViewData["EntityType"] = "menu item";
     ViewData["EntityName"] = Model.Name;
     ViewData["DeleteUrl"] = Url.Action("Delete", "AdminMenuItem", new { id = Model.Id });
     ViewData["ModalId"] = $"deleteModal{Model.Id}";
 }
 <partial name="_DeleteConfirmationModal" />
+</div>
 

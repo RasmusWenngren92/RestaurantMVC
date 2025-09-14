@@ -219,17 +219,17 @@
             }
         </div>
     </div>
+
+    @foreach (var table in Model)
+    {
+        {
+            ViewData["EntityType"] = "table";
+            ViewData["EntityName"] = $"Table {table.TableNumber}";
+            ViewData["DeleteUrl"] = Url.Action("Delete", "AdminTable", new { id = table.Id });
+            ViewData["ModalId"] = $"deleteModal{table.Id}";
+        }
+        <partial name="_DeleteConfirmationModal" />
+    }
 </div>
 
-<!-- Delete Confirmation Modals -->
-@foreach (var table in Model)
-{
-    {
-        ViewData["EntityType"] = "table";
-        ViewData["EntityName"] = $"Table {table.TableNumber}";
-        ViewData["DeleteUrl"] = Url.Action("Delete", "AdminTable", new { id = table.Id });
-        ViewData["ModalId"] = $"deleteModal{table.Id}";
-    }
-    <partial name="_DeleteConfirmationModal" />
-}
 

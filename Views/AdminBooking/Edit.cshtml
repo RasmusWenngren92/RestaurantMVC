@@ -222,15 +222,12 @@
             </div>
         </div>
     </form>
+    @{
+        ViewData["EntityType"] = "booking";
+        ViewData["EntityName"] = $"Booking #{Model.Id}";
+        ViewData["DeleteUrl"] = Url.Action("Delete", "AdminBooking", new { id = Model.Id });
+        ViewData["ModalId"] = $"deleteModal{Model.Id}";
+    }
+    <partial name="_DeleteConfirmationModal" />
 </div>
-
-<!-- Delete Confirmation Modal -->
-@{
-    ViewData["EntityType"] = "booking";
-    ViewData["EntityName"] = $"Booking #{Model.Id}";
-    ViewData["DeleteUrl"] = Url.Action("Delete", "AdminBooking", new { id = Model.Id });
-    ViewData["ModalId"] = $"deleteModal{Model.Id}";
-}
-<partial name="_DeleteConfirmationModal" />
-
 
