@@ -51,7 +51,6 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
     background-color: var(--color-background);
     color: var(--color-text-primary);
 }
@@ -99,6 +98,11 @@ a {
 footer {
     background-color: var(--color-surface);
     color: var(--color-background);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3.125rem;
 }
 
 /* Admin Layout */
@@ -1116,5 +1120,196 @@ input[type="radio"]:focus {
             margin: 0.25rem 0;
             border-radius: 6px;
         }
+    }
+}
+/* Delete confirmation modal styling */
+# @modalId .modal-content {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-hover);
+}
+
+# @modalId .modal-header .modal-title {
+    font-weight: 600;
+}
+
+# @modalId .modal-body {
+    padding: 1.5rem;
+}
+
+# @modalId .modal-footer {
+    padding: 1rem 1.5rem;
+    gap: 0.5rem;
+}
+
+# @modalId .btn-danger {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+    # @modalId .btn-danger:hover,
+    # @modalId .btn-danger:focus {
+        background-color: #7a5f56;
+        border-color: #7a5f56;
+        transform: none; /* Don't lift danger buttons */
+    }
+
+/* =============================================================================
+   RESTAURANT FOOTER - STICKY DESIGN
+   ============================================================================= */
+
+/* Body padding to prevent content being hidden behind sticky footer */
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    padding-bottom: 24rem; /* Adjust based on footer height */
+}
+
+/* Main footer styling */
+.restaurant-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, var(--color-charcoal-ink), var(--color-deep-charcoal));
+    color: var(--color-rice-paper);
+    border-top: 3px solid var(--color-soft-clay);
+    box-shadow: 0 -4px 20px rgba(52, 49, 40, 0.15);
+    z-index: 1020;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    padding: 1.5rem 0 1rem 0;
+}
+
+.footer-section {
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+    .footer-section h6 {
+        color: var(--color-soft-clay);
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+.footer-info {
+    color: var(--color-rice-paper);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+    .footer-info a {
+        color: var(--color-rice-paper);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .footer-info a:hover {
+            color: var(--color-soft-clay);
+        }
+
+/* Icons styling */
+.footer-icon {
+    color: var(--color-soft-clay);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Bottom bar */
+.footer-bottom {
+    background: var(--color-deep-charcoal);
+    padding: 0.75rem 0;
+    border-top: 1px solid rgba(182, 124, 87, 0.2);
+    text-align: center;
+}
+
+.footer-brand {
+    color: var(--color-soft-clay);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.footer-tagline {
+    color: var(--color-rice-paper);
+    font-size: 0.75rem;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Hours styling */
+.hours-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.hours-item {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 200px;
+    font-size: 0.8rem;
+}
+
+.hours-day {
+    color: var(--color-rice-paper);
+}
+
+.hours-time {
+    color: var(--color-soft-clay);
+    font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 160px; /* Smaller footer on larger screens */
+    }
+
+    .footer-content {
+        padding: 1.25rem 0;
+    }
+
+    .footer-section {
+        margin-bottom: 0;
+    }
+
+    .hours-grid {
+        gap: 0.15rem;
+    }
+
+    .hours-item {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding-bottom: 240px; /* Taller footer on mobile */
+    }
+
+    .footer-section h6 {
+        font-size: 0.75rem;
+    }
+
+    .footer-info {
+        font-size: 0.8rem;
+    }
+
+    .hours-item {
+        font-size: 0.75rem;
     }
 }
