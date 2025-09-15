@@ -3,31 +3,21 @@
 @model CategorisedMenuItemVM
 @{
     ViewData["Title"] = "Menu";
+    ViewData["MetaDescription"] = "Explore our authentic Japanese menu featuring fresh sushi, traditional tonkatsu, and seasonal specialties at Tonksu Den Stockholm.";
 }
 
-<h1 class="custom-heading mb-4 mt-4">Our Menu</h1>
+<header class="menu-header">
+    <div class="container">
+        <h1 class="menu-title">Our Menu</h1>
+        <p class="menu-subtitle">
+            A curated selection of authentic Japanese dishes, crafted with traditional techniques and the finest ingredients
+        </p>
+    </div>
+</header>
 
-@foreach (var category in Model.MenuByCategory)
-{
-    <main class="container mb-5">
-        <h2 class="custom-h2 mb-4">@category.Key</h2>
-        <div class="row">
-            @foreach (var item in category.Value)
-            {
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="card h-100">
-                        <img src="@item.ImageUrl"
-                             class="card-img-top"
-                             style="height:300px; object-fit:cover;"
-                             alt="Image of @item.Name" />
-                        <div class="card-body d-flex flex-column">
-                            <p class="card-text fw-bolder">@item.Name</p>
-                            <p class="card-text flex-grow-1">@item.Description</p>
-                            <p class="card-text fw-bold">@item.Price.ToString("C")</p>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </main>
-}
+<main>
+    @foreach (var category in Model.MenuByCategory.OrderBy(c => Array.IndexOf(Model.CategoryOrder.ToArray(), c.Key)))
+    {
+        <partial name="_MenuCategory" model="(category.Key, category.Value)" />
+    }
+</main>
