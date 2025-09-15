@@ -115,7 +115,7 @@ a {
 }
 
 /* =============================================================================
-   LAYOUT COMPONENTS (Navigation, Footer, Admin Layout)
+   LAYOUT COMPONENTS (Navigation, Footer, Admin Layout, Feature Card)
    ============================================================================= */
 
 /* Public Navigation */
@@ -364,7 +364,7 @@ a {
 }
 
 .min-vh-75 {
-    min-height: 75vh;
+    min-height: 60vh;
 }
 
 .hero-content {
@@ -1335,11 +1335,111 @@ input[type="radio"]:focus {
 /* =============================================================================
    MISC COMPONENTS
    ============================================================================= */
-.carousel-hero-img {
-    height: 35vh;
-    object-fit: cover;
-    min-height: 250px;
-    max-height: 500px;
+.japanese-carousel {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    height: 100%;
+}
+
+.carousel-container {
+    background: var(--color-background);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-image-container {
+    position: relative;
+    width: 100%;
+    height: 20rem;
+    background-color: var(--color-rice-paper);
+    overflow: hidden;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.carousel-text-area {
+    padding: 1.25rem 1.5rem;
+    background: var(--color-charcoal-ink);
+    border-top: 1px solid var(--border-subtle);
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.dish-name {
+    color: var(--color-rice-paper);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+}
+
+.dish-description {
+    color: var(--color-rice-paper);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+#menuCarousel {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--color-background);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    /*height: 433px;*/
+}
+
+.japanese-control {
+    position: absolute;
+    top: 35%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: var(--color-charcoal-ink);
+    border: none;
+    border-radius: 50%;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+    .japanese-control:hover {
+        opacity: 1;
+        background: var(--color-soft-clay);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+.carousel-control-prev.japanese-control {
+    left: 1rem;
+}
+
+.carousel-control-next.japanese-control {
+    right: 1rem;
+}
+
+.japanese-control-icon {
+    color: var(--color-rice-paper);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-item {
+    transition: transform 0.8s ease-in-out;
 }
 
 .menu-item-preview, .table-preview {
@@ -1394,11 +1494,144 @@ input[type="radio"]:focus {
         min-width: 2rem;
         text-align: center;
     }
+/* =============================================================================
+   FEATURE CARDS COMPONENT
+   ============================================================================= */
+.features-section {
+    padding: 4rem 0;
+    background: var(--color-background);
+    position: relative;
+}
+
+.features-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.features-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--color-deep-charcoal);
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.features-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--color-soft-clay);
+    margin: 0 auto 1.5rem auto;
+    border-radius: 1px;
+}
+
+.features-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-tertiary);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Individual Feature Cards */
+.feature-card {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
+}
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--color-soft-clay), var(--color-warm-ochre));
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--box-shadow-hover);
+        border-color: var(--primary-border);
+    }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+/* Feature Icon */
+.feature-icon-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--color-soft-clay);
+    transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+    color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+/* Feature Content */
+.feature-header {
+    margin-bottom: 1rem;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-deep-charcoal);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.feature-content {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.feature-description {
+    color: var(--color-text-tertiary);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 1rem;
+}
 
 /* =============================================================================
    RESPONSIVE DESIGN
    ============================================================================= */
+@media (hover: none) and (pointer: coarse) {
+    .carousel-text-card {
+        opacity: 1;
+    }
 
+    .japanese-control {
+        opacity: 0.9;
+    }
+}
 /* Tablet and up */
 @media (min-width: 768px) {
     html {
@@ -1633,62 +1866,121 @@ input[type="radio"]:focus {
             background-color: var(--color-danger) !important;
             color: white !important;
         }
-}
 
-/* Small mobile */
-@media (max-width: 576px) {
-    body {
-        padding-bottom: 240px;
+    .carousel-text-card {
+        bottom: 1rem;
+        right: 1rem;
+        max-width: 240px;
+        padding: 0.75rem 1rem;
     }
 
-    .footer-section h6 {
-        font-size: 0.75rem;
+    .dish-name {
+        font-size: 1rem;
     }
 
-    .footer-info {
+    .dish-description {
         font-size: 0.8rem;
     }
 
-    .hours-item {
-        font-size: 0.75rem;
+    .japanese-control {
+        width: 40px;
+        height: 40px;
     }
 
-    .hero-content {
-        padding: 1rem 0;
+    .carousel-control-prev.japanese-control {
+        left: 0.75rem;
     }
 
-    .hero-title {
-        font-size: 2rem;
+    .carousel-control-next.japanese-control {
+        right: 0.75rem;
     }
 
-    .hero-accent {
-        font-size: 2.5rem;
-    }
+    /* Small mobile */
+    @media (max-width: 576px) {
+        body {
+            padding-bottom: 240px;
+        }
 
-    .navbar-text {
-        font-size: 0.875rem;
-        margin-bottom: 0.25rem;
-    }
+        .footer-section h6 {
+            font-size: 0.75rem;
+        }
 
-    .admin-nav-link {
-        padding: 0.75rem 1rem !important;
-        margin: 0.25rem 0;
-        border-radius: 6px;
-    }
+        .footer-info {
+            font-size: 0.8rem;
+        }
 
-    .admin-table tbody tr {
-        position: relative;
-    }
+        .hours-item {
+            font-size: 0.75rem;
+        }
 
-    .admin-dropdown .dropdown-item {
-        padding: 1rem 1.5rem;
-        font-size: 1rem;
-        min-height: 44px;
-    }
+        .hero-content {
+            padding: 1rem 0;
+        }
 
-    .admin-more-btn {
-        width: 44px;
-        height: 44px;
-        font-size: 20px;
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .hero-accent {
+            font-size: 2.5rem;
+        }
+
+        .navbar-text {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .admin-nav-link {
+            padding: 0.75rem 1rem !important;
+            margin: 0.25rem 0;
+            border-radius: 6px;
+        }
+
+        .admin-table tbody tr {
+            position: relative;
+        }
+
+        .admin-dropdown .dropdown-item {
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            min-height: 44px;
+        }
+
+        .admin-more-btn {
+            width: 44px;
+            height: 44px;
+            font-size: 20px;
+        }
+
+        .features-section {
+            padding: 2rem 0;
+        }
+
+        .features-header {
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .carousel-text-card {
+                bottom: 0.75rem;
+                right: 0.75rem;
+                max-width: 200px;
+                padding: 0.625rem 0.875rem;
+            }
+
+            .dish-name {
+                font-size: 0.95rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .dish-description {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+        }
     }
 }
