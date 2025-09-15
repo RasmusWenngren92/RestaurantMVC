@@ -17,15 +17,8 @@
     ViewData["GeoPosition"] = "59.3293;18.0686"; // Stockholm coordinates
 }
 
-<div class="container-fluid px-0">
-  
-
+ <partial name="_HeroSection"/>
     <div class="container">
-     <header class="test-center mb-5">
-         <h1 class="display-4 mb-3">Welcome to tonksu Den</h1>
-            <p class="lead">Stockholm's premier destination for authentic Japanese cuisine</p>
-            <p class="text-muted">Experience the perfect harmony of traditional flavors and modern presentation</p>
-     </header>
         <main>
             <section aria-labelledby="popular-dishes" class="mb-5">
                 <h2 id="popular-dishes" class="text-center mb-4">Popular Dishes</h2>
@@ -42,18 +35,5 @@
                     </div>
                 }
             </section>
-
-           
-            <section class="text-center py-5 bg-light rounded" aria-labelledby="reservation-cta">
-                <h2 id="reservation-cta" class="h3 mb-3">Ready to Experience Authentic Japanese Cuisine?</h2>
-                <p class="mb-4">Book your table now and embark on a culinary journey to Japan</p>
-                <a asp-controller="Booking" asp-action="NumberOfGuests" class="btn btn-primary btn-lg">
-                    Reserve Your Table
-                </a>
-                <div class="mt-3">
-                    <small class="text-muted">Or call us at <a href="tel:+46812345678">+46 8 123 45 67</a></small>
-                </div>
-            </section>
         </main>
     </div>
-</div>
