@@ -1,0 +1,46 @@
+﻿@{
+    var entityType = ViewData["EntityType"]?.ToString() ?? "item";
+    var entityName = ViewData["EntityName"]?.ToString() ?? $"this {entityType}";
+    var deleteUrl = ViewData["DeleteUrl"]?.ToString();
+    var modalId = ViewData["ModalId"]?.ToString() ?? "deleteConfirmModal";
+}
+
+<div class="modal fade" id="@modalId" tabindex="-1" aria-labelledby="@(modalId)Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-danger" id="@(modalId)Label">
+                    <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                    Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3">
+                    Are you sure you want to delete <strong>@entityName</strong>?
+                </p>
+                <div class="alert alert-warning border-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    This action cannot be undone.
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancel
+                </button>
+                @if (!string.IsNullOrEmpty(deleteUrl))
+                {
+                    <form method="post" action="@deleteUrl" style="display: inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1" aria-hidden="true"></i>
+                            Delete @entityType
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

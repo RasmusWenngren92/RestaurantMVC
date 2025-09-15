@@ -1,0 +1,22 @@
+﻿@model (string CategoryName, List<RestaurantMVC.ViewModel.MenuItems.MenuItemVM> Items)
+
+<section class="menu-category" aria-labelledby="category-@Model.CategoryName.Replace(" ", "-").ToLower()">
+    <div class="container mb-5">
+        <!-- Category Header -->
+        <div class="category-header">
+            <h2 id="category-@Model.CategoryName.Replace(" ", "-").ToLower()"
+                class="category-title">
+                @Model.CategoryName
+            </h2>
+            <div class="category-divider"></div>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="menu-grid">
+            @foreach (var item in Model.Items)
+            {
+                <partial name="_MenuItem" model="item" />
+            }
+        </div>
+    </div>
+</section>

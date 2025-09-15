@@ -1,0 +1,81 @@
+﻿@model RestaurantMVC.ViewModel.Bookings.TimeSelectionVM
+@{
+    Layout = "_BookingStepLayout";
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-warning mb-4">
+        @Model.ErrorMessage
+    </div>
+}
+
+
+
+   @if (Model.HasAvailableSlots)
+            {
+                <div class="mb-3">
+                    <div class="booking-summary p-3 rounded">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <strong>Party Size</strong><br>
+                                @Model.PartySizeText
+                            </div>
+                            <div class="col-6">
+                                <strong>Date</strong><br>
+                                @Model.FormattedDate
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="AvailableTimes" method="post" novalidate>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Available Times</label>
+
+                        <!-- Time slots in responsive grid -->
+                        <div class="row g-2">
+                            @foreach (var timeSlot in Model.AvailableTimeSlots)
+                            {
+                                var timeId = $"time-{timeSlot.ToString(@"hhmm")}";
+                                var displayTime = DateTime.Today.Add(timeSlot).ToString("h:mm tt");
+
+                                <div class="col-6 col-sm-4 col-md-3">
+                                    <input type="radio"
+                                           name="SelectedTime"
+                                           value="@timeSlot.ToString(@"hh\:mm")"
+                                           id="@timeId"
+                                           class="btn-check"
+                                           @(Model.SelectedTime == timeSlot ? "checked" : "") />
+                                    <label class="time-selection-btn w-100 p-3" for="@timeId">
+                                        <div class="fw-bold">@displayTime</div>
+                                    </label>
+                        
+                                </div>
+                            }
+                        </div>
+            
+
+                        <span asp-validation-for="SelectedTime" class="text-danger small mt-2 d-block"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Continue to Details
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    <h5>No Available Times</h5>
+                    <p>No time slots available for @Model.FormattedDate.</p>
+        <a asp-action="SelectDate" class="btn btn-outline-primary">
+                        Choose Different Date
+                    </a>
+                </div>
+            }
+        
+  

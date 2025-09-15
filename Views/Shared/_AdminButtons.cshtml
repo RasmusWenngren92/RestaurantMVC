@@ -1,0 +1,47 @@
+﻿@{
+   
+    var entityId = ViewData["EntityId"]?.ToString();
+    var entityType = ViewData["EntityType"]?.ToString(); 
+    var hasEdit = ViewData["HasEdit"]?.ToString() != "false"; 
+    var hasDelete = ViewData["HasDelete"]?.ToString() != "false"; 
+
+   
+    var controllerName = entityType switch
+    {
+        "booking" => "AdminBooking",
+        "menuitem" => "AdminMenuItem",
+        "table" => "AdminTable",
+        _ => "Admin"
+    };
+
+    var dropdownId = $"adminMenu{entityId}";
+}
+
+<div class="admin-actions">
+    @if (hasEdit)
+    {
+        <a href="@Url.Action("Edit", controllerName, new { id = entityId })"
+           class="btn btn-sm btn-outline-primary me-2"
+           title="Edit @entityType"
+           aria-label="Edit @entityType @entityId">
+            <i class="bi bi-pencil" aria-hidden="true"></i>
+            <span class="d-none d-md-inline ms-1">Edit</span>
+        </a>
+    }
+           @if (hasDelete)
+    {
+        <button type="button"
+                class="btn btn-sm btn-outline-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal@(entityId)"
+                title="Delete @entityType"
+                aria-label="Delete @entityType @entityId">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+            <span class="d-none d-lg-inline ms-1">Delete</span>
+        </button>
+    }
+
+    
+    
+</div>
+

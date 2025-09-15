@@ -1,0 +1,50 @@
+﻿@model RestaurantMVC.ViewModel.MenuItems.MenuItemVM
+
+<article class="menu-item @(Model.IsPopular ? "menu-item--popular" : "")"
+         itemscope itemtype="http://schema.org/MenuItem">
+    <!-- Image Container -->
+    <div class="menu-item__image">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Name - @Model.Description"
+                 class="menu-item__photo"
+                 itemprop="image"
+                 loading="lazy" />
+        }
+        else
+        {
+            <div class="menu-item__placeholder">
+                <i class="bi bi-image" aria-hidden="true"></i>
+            </div>
+        }
+
+        @if (Model.IsPopular)
+        {
+            <div class="menu-item__badge">
+                <i class="bi bi-star-fill" aria-hidden="true"></i>
+                <span class="visually-hidden">Popular item</span>
+            </div>
+        }
+    </div>
+
+    <!-- Content -->
+    <div class="menu-item__content">
+        <header class="menu-item__header">
+            <h3 class="menu-item__name" itemprop="name">@Model.Name</h3>
+            <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                <span class="menu-item__price"
+                      itemprop="price"
+                      content="@Model.Price">
+                    @Model.Price.ToString("C", System.Globalization.CultureInfo.CreateSpecificCulture("sv-SE"))
+                </span>
+                <meta itemprop="priceCurrency" content="SEK">
+                <meta itemprop="availability" content="http://schema.org/InStock">
+            </div>
+        </header>
+
+        <p class="menu-item__description" itemprop="description">
+            @Model.Description
+        </p>
+    </div>
+</article>
