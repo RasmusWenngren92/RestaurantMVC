@@ -5,13 +5,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@(ViewData["Title"] ?? "Tonksu Den - Authentic Japanese Restaurant")</title>
+    <title>@(ViewData["Title"] ?? "頂 Tonksu Den - Authentic Japanese Restaurant")</title>
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "Experience authentic Japanese cuisine at Tonksu Den. Fresh sushi, traditional tonkatsu, and seasonal specialties in a serene Japanese atmosphere. Book your table today.")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "Japanese restaurant, sushi, tonkatsu, authentic Japanese food, fresh sashimi, traditional Japanese cuisine, restaurant reservations")" />
     <meta name="author" content="Tonksu Den" />
 
     <!-- Open Graph Meta Tags for Social Media -->
-    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Tonksu Den - Authentic Japanese Restaurant")" />
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "頂 Tonksu Den - Authentic Japanese Restaurant")" />
     <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Experience authentic Japanese cuisine at Tonksu Den. Fresh sushi, traditional tonkatsu, and seasonal specialties.")" />
     <meta property="og:image" content="@(ViewData["OgImage"] ?? "/images/restaurant-hero.jpeg")" />
     <meta property="og:url" content="@(ViewData["CanonicalUrl"] ?? "https://tonksu-den.se" + Context.Request.Path)" />
@@ -20,7 +20,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Tonksu Den - Authentic Japanese Restaurant")" />
+    <meta name="twitter:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "頂 Tonksu Den - Authentic Japanese Restaurant")" />
     <meta name="twitter:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Experience authentic Japanese cuisine at Tonksu Den.")" />
     <meta name="twitter:image" content="@(ViewData["OgImage"] ?? "/images/restaurant-hero.jpeg")" />
 
@@ -50,7 +50,7 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Tonksu Den</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">頂Tonksu Den</a>
 
                 
                 <button class="navbar-toggler" type="button"
@@ -65,16 +65,19 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="MenuItem" asp-action="Index">Menu</a>
+                            <a class="nav-link" asp-area="" asp-controller="MenuItem" asp-action="Index">Menu</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Booking" asp-action="Index">Book a Table</a>
+                            <a class="nav-link" asp-area="" asp-controller="Booking" asp-action="Index">Book a Table</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Info">Info</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
 
@@ -128,69 +131,19 @@
 
     <footer class="restaurant-footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="row">
-                    <!-- Location -->
-                    <div class="col-md-4">
-                        <div class="footer-section">
-                            <h6>
-                                <i class="bi bi-geo-alt footer-icon"></i>
-                                Visit Us
-                            </h6>
-                            <p class="footer-info">
-                                Tonksu Den Street 42<br>
-                                114 38 Stockholm<br>
-                                Sweden
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Contact -->
-                    <div class="col-md-4">
-                        <div class="footer-section">
-                            <h6>
-                                <i class="bi bi-telephone footer-icon"></i>
-                                Contact
-                            </h6>
-                            <p class="footer-info">
-                                <a href="tel:+46812345678">+46 8 123 45 67</a><br>
-                                <a href="mailto:hello@tonksu-den.se">hello@tonksu-den.se</a><br>
-                                <a href="@Url.Action("NumberOfGuests", "Booking")">Book Online</a>
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Hours -->
-                    <div class="col-md-4">
-                        <div class="footer-section">
-                            <h6>
-                                <i class="bi bi-clock footer-icon"></i>
-                                Opening Hours
-                            </h6>
-                            <div class="hours-grid">
-                                <div class="hours-item">
-                                    <span class="hours-day">Mon - Sat</span>
-                                    <span class="hours-time">10:00 - 22:00</span>
-                                </div>
-                                <div class="hours-item">
-                                    <span class="hours-day">Sunday</span>
-                                    <span class="hours-time">Closed</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div class="row">
                     <div class="col-12">
-                        <p class="footer-brand">頂 Tonksu Den</p>
-                        <p class="footer-tagline">Authentic Japanese Cuisine in Stockholm</p>
+                     
+                        <p class="footer-brand">頂 Tonksu Den - Authentic Japanese Cuisine in Stockholm</p>
+                       
+                        <p class="footer-info">
+                            <i class="bi bi-geo-alt footer-icon"></i>
+                            Tonksu Den Street 42, Stockholm
+                        </p>
                     </div>
                 </div>
-            </div>
+            </div>     
         </div>
     </footer>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
