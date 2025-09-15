@@ -18,22 +18,23 @@
 }
 
  <partial name="_HeroSection"/>
-    <div class="container">
-        <main>
-            <section aria-labelledby="popular-dishes" class="mb-5">
-                <h2 id="popular-dishes" class="text-center mb-4">Popular Dishes</h2>
-                <p class="text-center mb-4">Discover our most beloved creations, crafted with the finest ingredients</p>
+<div class="container">
+    <main>
+        <section aria-labelledby="popular-dishes" class="mb-5">
+            <h2 id="popular-dishes" class="text-center mb-4">Popular Dishes</h2>
+            <p class="text-center mb-4">Discover our most beloved creations, crafted with the finest ingredients</p>
 
-                @if (Model.Any())
-                {
-                    <partial name="_Carousel" model="Model" />
-                }
-                else
-                {
-                    <div class="text-center">
-                        <p class="lead">Our menu is being updated. Please visit us soon!</p>
-                    </div>
-                }
-            </section>
-        </main>
-    </div>
+            @if (Model.Any())
+            {
+                <partial name="_Carousel" model="Model" />
+            }
+            else
+            {
+                <div class="text-center">
+                    <p class="lead">Our menu is being updated. Please visit us soon!</p>
+                </div>
+            }
+        </section>
+    </main>
+</div>
+ <partial name="_FeatureCards" />
